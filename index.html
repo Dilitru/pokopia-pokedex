@@ -52,18 +52,9 @@
   .sugs .nm { flex:1; font-weight:600; }
   .sugs .alt { color:var(--muted); font-weight:400; font-size:14px; }
   .pill { font-size:11px; font-weight:700; color:#8a5a00; background:var(--warm); padding:2px 7px; border-radius:999px; }
-  .or { text-align:center; color:var(--muted); font-size:13px; margin:22px 0 12px; }
-  .photo { width:100%; display:flex; align-items:center; justify-content:center; gap:10px; font:800 19px system-ui, sans-serif;
-           padding:20px 14px; min-height:68px; border-radius:16px; border:0; background:#a77fd0; color:#fff; cursor:pointer;
-           box-shadow:0 4px 0 #7d58a8, 0 6px 14px rgba(125,88,168,.35); }
-  .photo:active { transform:translateY(2px); box-shadow:0 2px 0 #7d58a8; }
-  .photo:disabled { opacity:.6; }
   .note { text-align:center; color:var(--muted); font-size:13px; margin-top:10px; }
   .note:empty { display:none; }
   .note.err { color:#fff; background:#e53935; font-weight:700; font-size:14px; padding:10px 14px; border-radius:12px; }
-  .codebox { display:flex; gap:8px; margin-top:10px; }
-  .codebox input { flex:1; min-width:0; font:16px system-ui, sans-serif; padding:12px 14px; border:2px solid var(--line); border-radius:12px; }
-  .codebox button { font:700 15px system-ui, sans-serif; padding:0 18px; min-height:48px; border:0; border-radius:12px; background:#a77fd0; color:#fff; }
   .guides { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); }
   .guides h2 { font-size:13px; font-weight:700; color:var(--muted); margin:0 0 10px; text-transform:uppercase; letter-spacing:.06em; }
   .guides .row { display:flex; flex-wrap:wrap; gap:8px; }
@@ -78,13 +69,6 @@
       <input id="q" type="search" placeholder="Search a Pokémon…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search a Pokémon">
     </div>
     <ul class="sugs hidden" id="sugs" role="listbox"></ul>
-    <div class="or" id="orLine">or</div>
-    <button class="photo" id="photoBtn" type="button">📷 Take a photo</button>
-    <input type="file" id="photoFile" accept="image/*" capture="environment" hidden>
-    <div class="codebox hidden" id="codeBox">
-      <input id="codeInput" type="password" autocomplete="off" placeholder="Family code" aria-label="Family code">
-      <button id="codeBtn" type="button">Unlock</button>
-    </div>
     <div class="note" id="photoNote"></div>
     <div class="guides">
       <h2>Guides</h2>
@@ -205,9 +189,6 @@
 <footer class="credits">Unofficial fan project. Pokémon © Nintendo, Game Freak, The Pokémon Company. Data and artwork: PokeAPI · Pokopia sheet by u/inappropriate_salt (with Game8) · Serebii (favorites, flavors, habitat items, litter, traits, Bubbly Basin, Dazzling Decorations and event Pokémon) · Flavor boosts from an r/Pokopia flavor guide. · Ditto silhouette: Free Stencil Gallery.</footer>
 </div>
 
-<!-- Camera site only: config.js sets the scan Worker's address. The public site and the Claude page have no config.js. -->
-<script>window.POKEDEX_CONFIG = window.POKEDEX_CONFIG || {};</script>
-<script src="config.js" onerror="void 0"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -362,55 +343,8 @@ $('sugs').addEventListener('click', e => {
   const li = e.target.closest('li');
   if (li) pick(current[+li.dataset.i]);
 });
-// ---------- Photo scan (Claude looks at the photo) ----------
-// Scan mode: 'claude' inside Claude, 'vision' on the camera site (config.js has scanUrl), none on the public site
-const SCAN_URL = (window.POKEDEX_CONFIG && window.POKEDEX_CONFIG.scanUrl) || '';
-const SCAN_MODE = ON_CLAUDE ? 'claude' : (SCAN_URL ? 'vision' : '');
-if (!SCAN_MODE) ['orLine', 'photoBtn', 'photoNote'].forEach(id => $(id).classList.add('hidden'));
-const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
-  set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
-let scanCode = store.get('scanCode');
-const deviceId = store.get('deviceId') || (() => { const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('deviceId', id); return id; })();
-async function workerPost(path, body) {
-  const r = await fetch(SCAN_URL.replace(/\/scan$/, '') + path, { method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'X-Scan-Code': scanCode }, body: JSON.stringify({ device: deviceId, ...body }) });
-  let d = {}; try { d = await r.json(); } catch (e) {}
-  return { status: r.status, d };
-}
-function askCode(msg) {
-  $('codeBox').classList.remove('hidden');
-  setNote(msg || 'Enter the family code to use the camera.', !!msg);
-  setTimeout(() => $('codeInput').focus(), 50);
-}
-$('codeBtn').onclick = async () => {
-  const c = $('codeInput').value.trim();
-  if (!c) return;
-  scanCode = c; setNote('Checking…');
-  try {
-    const { status, d } = await workerPost('/check', {});
-    if (status === 401) { scanCode = ''; askCode('Wrong code. Try again.'); return; }
-    if (status !== 200) { setNote('Couldn’t reach the scanner. Try again later.', true); return; }
-    store.set('scanCode', c); $('codeInput').value = ''; $('codeBox').classList.add('hidden');
-    setNote(`Unlocked! ${d.leftToday} scans left today. Tap Take a photo.`);
-  } catch (e) { setNote('Couldn’t reach the scanner. Try again later.', true); }
-};
-$('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('codeBtn').click(); });
-let sampleFn = null, scanning = false;
-const FORM_NAMES = () => [...new Set(Object.values(pokopia).flat().map(r => r.Form).filter(Boolean))];
-(async () => {
-  try {
-    const s = await claude.use('sample');
-    const lim = s && await s.limits().catch(() => null);
-    if (s && lim && lim.images) sampleFn = s;
-  } catch (e) {}
-})();
 
 function setNote(msg, err) { const n = $('photoNote'); n.textContent = msg; n.classList.toggle('err', !!err); if (msg) n.classList.remove('hidden'); }
-function scanFail(msg) {
-  lights('error'); beep();
-  setNote(msg, true);
-  scanning = false; $('photoBtn').disabled = false;
-}
 // ---------- Mute (voice, jingle, chime and beep) ----------
 let muted = false, healSrc = null;
 try { muted = localStorage.getItem('muted') === '1'; } catch (e) {}
@@ -443,112 +377,7 @@ function beep() {
   } catch (e) {}
 }
 
-$('photoBtn').onclick = () => {
-  if (scanning) return;
-  if (SCAN_MODE === 'vision' && !scanCode) { askCode(); return; }
-  if (SCAN_MODE === 'claude' && !sampleFn) { setNote('Photo scanning isn’t available here. Use search instead.', true); return; }
-  unlockAudio();
-  // iPhone: wake the jingle on this tap so it may play when the result arrives
-  try { healReal = false; heal.muted = true; const pr = heal.play(); if (pr) pr.then(() => { if (!healReal) { heal.pause(); heal.currentTime = 0; } heal.muted = false; }).catch(() => { heal.muted = false; }); } catch (e) {}
-  $('photoFile').value = '';
-  $('photoFile').click();
-};
 
-$('photoFile').onchange = async () => {
-  try { if (audioCtx && audioCtx.state !== 'running') audioCtx.resume(); } catch (e) {}
-  const file = $('photoFile').files[0];
-  if (!file) return;
-  if (SCAN_MODE === 'vision') { visionScan(file); return; }
-  if (!sampleFn) return;
-  scanning = true; $('photoBtn').disabled = true;
-  lights('scan');
-  setNote('Scanning…');
-  const prompt = 'You are a Pokédex. Identify the Pokémon in this photo. It may be a plush, card, figure, toy, drawing, screenshot or game screen. '
-    + 'Pokémon Pokopia has these special forms: ' + FORM_NAMES().join(', ') + '. '
-    + 'Reply with only JSON: {"name": "<official English species name, e.g. Snorlax, or null if no Pokémon is visible>", '
-    + '"form": "<one of the Pokopia form names above if the photo clearly shows it, else null>", '
-    + '"confidence": "high" | "medium" | "low"}. If several Pokémon are visible, pick the most prominent one.';
-  try {
-    const r = await sampleFn.json(prompt, { images: [file] });
-    const name = r && typeof r.name === 'string' ? r.name : null;
-    if (!name) { scanFail('No Pokémon detected. Try again.'); return; }
-    if (r.confidence === 'low') { scanFail('Not sure. Try again.'); return; }
-    let p = byKey[flatten(name)], form = null;
-    if (typeof r.form === 'string' && r.form) {
-      const alias = entries.find(e => e.form && flatten(e.form) === flatten(r.form));
-      if (alias) { p = alias.p; form = alias.form; }
-    }
-    if (!p) { const alias = entries.find(e => e.key === flatten(name)); if (alias) { p = alias.p; form = alias.form; } }
-    if (!p) { scanFail('Not sure. Try again.'); return; }
-    scanning = false; $('photoBtn').disabled = false;
-    setNote('');
-    show(p, form);
-  } catch (e) {
-    const code = e && e.code;
-    if (code === 'not_granted' || code === 'sampling_disabled' || code === 'images_unavailable' || code === 'not_declared') {
-      sampleFn = null; scanFail('Photo scanning is turned off for this page. Use search instead.');
-    } else if (code === 'rate_limited') scanFail('Too many scans right now. Try again in a bit.');
-    else if (code === 'image_rejected') scanFail('That photo couldn’t be read. Try another one.');
-    else scanFail('Scan failed. Try again.');
-  }
-};
-
-// ---------- Photo scan, camera site (Google Vision through the Worker) ----------
-async function shrinkPhoto(file, max = 768) {
-  const url = URL.createObjectURL(file);
-  try {
-    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
-    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
-    const c = document.createElement('canvas');
-    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
-    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-    return c.toDataURL('image/jpeg', 0.8).split(',')[1];
-  } finally { URL.revokeObjectURL(url); }
-}
-// Turn Google's guesses ("Pikachu", "Snorlax plush", "Mosslax") into one Pokémon, or say it isn't sure
-function pickPokemon(res) {
-  // Form names that are ordinary words (Male, West, Curly…) would match random captions, so only named forms count
-  const PLAIN = new Set(['male', 'female', 'west', 'east', 'curly', 'droopy', 'stretchy', 'amped', 'lowkey', 'paldean']);
-  const keys = new Map(entries.filter(e => !(e.form && PLAIN.has(e.key))).map(e => [e.key, e]));
-  const score = new Map();
-  const add = (text, w) => {
-    const words = String(text).toLowerCase().split(/[\s,/()|_]+/).filter(Boolean).map(flatten).filter(Boolean);
-    const found = new Set();
-    for (let n = 3; n >= 1; n--) for (let i = 0; i + n <= words.length; i++) {
-      const k = words.slice(i, i + n).join('');
-      if (k.length >= 3 && keys.has(k)) found.add(k);
-    }
-    found.forEach(k => score.set(k, (score.get(k) || 0) + w));
-  };
-  (res.entities || []).forEach(e => add(e.name, Math.max(0.1, e.score || 0)));
-  (res.bestGuess || []).forEach(l => add(l, 1));
-  const ranked = [...score.entries()].sort((a, b) => b[1] - a[1]);
-  if (!ranked.length) return { none: true };
-  const [top, second] = ranked;
-  // A Pokopia form name (Mosslax) beats its species (Snorlax) when both show up
-  const te = keys.get(top[0]);
-  if (second && !te.form) { const se = keys.get(second[0]); if (se.form && se.p === te.p) return { e: se }; }
-  if (second && second[1] >= top[1] * 0.8 && keys.get(second[0]).p !== te.p) return { unsure: true };
-  return { e: te };
-}
-async function visionScan(file) {
-  scanning = true; $('photoBtn').disabled = true;
-  lights('scan'); setNote('Scanning…');
-  try {
-    const image = await shrinkPhoto(file);
-    const { status, d } = await workerPost('/scan', { image });
-    if (status === 401) { scanCode = ''; store.set('scanCode', ''); scanFail('The family code changed. Enter the new one.'); askCode('The family code changed. Enter the new one.'); return; }
-    if (status === 429) { scanFail(`Daily limit reached (${d.limit || 10} scans). Try again tomorrow.`); return; }
-    if (status === 503) { scanFail('Scans are paused until next month. Use search instead.'); return; }
-    if (status !== 200) { scanFail('Scan failed. Try again.'); return; }
-    const pick = pickPokemon(d);
-    if (pick.none) { scanFail('No Pokémon detected. Try again.'); return; }
-    if (pick.unsure) { scanFail('Not sure. Try again.'); return; }
-    scanning = false; $('photoBtn').disabled = false;
-    setNote(typeof d.leftToday === 'number' ? `${d.leftToday} scans left today` : '');
-    show(pick.e.p, pick.e.form || null);
-  } catch (e) { scanFail('Scan failed. Try again.'); }
-}
 
 // ---------- Lights, lens, sound ----------
 function lights(state) {
