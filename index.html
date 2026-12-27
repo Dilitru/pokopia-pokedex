@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pokopia Pokédex</title>
+<meta name="claude:search" content="A fan-made Pokédex styled like the one in Pokémon Pokopia. Search any Pokémon by name with autocomplete to see its types, Pokopia specialties, ideal habitat, favorites, flavor, location and good neighbours, read aloud in a robot voice. Red handheld frame with a big blue lens and status lights.">
+<style>
+  :root { --red:#e2453c; --red-dark:#b8302a; --ink:#2b2b2b; --muted:#767676; --line:#eee; --soft:#f5f5f5; --warm:#fff1d6; }
+  * { box-sizing:border-box; min-width:0; }
+  html, body { margin:0; min-height:100%; }
+  body { background:var(--red); color:var(--ink); font:16px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .dex { max-width:480px; margin:0 auto; min-height:100vh; display:flex; flex-direction:column; }
+  @media (prefers-reduced-motion:reduce) { *, *::before, *::after { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<div class="dex">
+
+<style>
+  .top { display:flex; align-items:flex-start; gap:14px; padding:16px 18px 14px; }
+  .lens { width:61px; height:61px; border-radius:50%; flex:none; border:5px solid #fff;
+          box-shadow:0 0 0 3px var(--red-dark), inset 0 -6px 12px rgba(0,0,0,.25);
+          background:radial-gradient(circle at 32% 30%, #e8fdff 0 10%, #5fe0f0 24%, #1aa9c9 62%, #0b7f9e 100%); transition:filter .08s; }
+  .lights { display:flex; gap:8px; padding-top:6px; }
+  .light { width:18px; height:18px; border-radius:50%; border:2px solid var(--red-dark); opacity:.35; box-shadow:inset 0 -3px 4px rgba(0,0,0,.25); }
+  .light.r { background:#ff5a52; } .light.y { background:#ffd23f; } .light.g { background:#4cd964; }
+  .light.on { opacity:1; box-shadow:0 0 10px 2px rgba(255,255,255,.7), inset 0 -3px 4px rgba(0,0,0,.2); }
+  .light.blink { animation:blink .5s steps(2) infinite; }
+  @keyframes blink { 50% { opacity:.35; } }
+</style>
+<div class="top">
+  <div class="lens" id="lens"></div>
+  <div class="lights"><span class="light r" id="lr"></span><span class="light y" id="ly"></span><span class="light g" id="lg"></span></div>
+</div>
+
+<style>
+  .panel { flex:1; background:#fff; margin:0 12px; border-radius:18px 18px 0 0; padding:18px 18px 150px; }
+  .hidden { display:none !important; }
+
+  /* Home */
+  .home h1 { font-size:22px; margin:4px 0 14px; }
+  .search { position:relative; }
+  .search input { width:100%; font-size:17px; padding:13px 14px 13px 42px; border:2px solid #ddd; border-radius:14px; outline:none; }
+  .search input:focus { border-color:var(--red); }
+  .search .glass { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
+  .sugs { list-style:none; margin:6px 0 0; padding:0; border-radius:14px; overflow:hidden; box-shadow:0 4px 16px rgba(0,0,0,.12); }
+  .sugs li { display:flex; align-items:center; gap:10px; padding:12px 14px; border-top:1px solid var(--line); cursor:pointer; min-height:48px; }
+  .sugs li:first-child { border-top:0; }
+  .sugs li.active, .sugs li:hover { background:var(--soft); }
+  .sugs .no { color:var(--muted); font-size:13px; width:44px; font-variant-numeric:tabular-nums; }
+  .sugs .nm { flex:1; font-weight:600; }
+  .sugs .alt { color:var(--muted); font-weight:400; font-size:14px; }
+  .pill { font-size:11px; font-weight:700; color:#8a5a00; background:var(--warm); padding:2px 7px; border-radius:999px; }
+  .or { text-align:center; color:var(--muted); font-size:13px; margin:22px 0 12px; }
+  .photo { width:100%; display:flex; align-items:center; justify-content:center; gap:10px; font:800 19px system-ui, sans-serif;
+           padding:20px 14px; min-height:68px; border-radius:16px; border:0; background:#a77fd0; color:#fff; cursor:pointer;
+           box-shadow:0 4px 0 #7d58a8, 0 6px 14px rgba(125,88,168,.35); }
+  .photo:active { transform:translateY(2px); box-shadow:0 2px 0 #7d58a8; }
+  .photo:disabled { opacity:.6; }
+  .note { text-align:center; color:var(--muted); font-size:13px; margin-top:10px; }
+  .note:empty { display:none; }
+  .note.err { color:#fff; background:#e53935; font-weight:700; font-size:14px; padding:10px 14px; border-radius:12px; }
+  .codebox { display:flex; gap:8px; margin-top:10px; }
+  .codebox input { flex:1; min-width:0; font:16px system-ui, sans-serif; padding:12px 14px; border:2px solid var(--line); border-radius:12px; }
+  .codebox button { font:700 15px system-ui, sans-serif; padding:0 18px; min-height:48px; border:0; border-radius:12px; background:#a77fd0; color:#fff; }
+  .guides { margin-top:28px; padding-top:16px; border-top:1px solid var(--line); }
+  .guides h2 { font-size:13px; font-weight:700; color:var(--muted); margin:0 0 10px; text-transform:uppercase; letter-spacing:.06em; }
+  .guides .row { display:flex; flex-wrap:wrap; gap:8px; }
+  .guides .row .boostBtn { flex:1 1 40%; }
+  .boostBtn { flex:1; font:600 14px system-ui, sans-serif; padding:10px 12px; min-height:48px; border-radius:14px; border:0; background:var(--warm); color:#8a5a00; cursor:pointer; }
+</style>
+<main class="panel">
+  <section class="home" id="home">
+    <h1>Pokédex</h1>
+    <div class="search">
+      <span class="glass">🔍</span>
+      <input id="q" type="search" placeholder="Search a Pokémon…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Search a Pokémon">
+    </div>
+    <ul class="sugs hidden" id="sugs" role="listbox"></ul>
+    <div class="or" id="orLine">or</div>
+    <button class="photo" id="photoBtn" type="button">📷 Take a photo</button>
+    <input type="file" id="photoFile" accept="image/*" capture="environment" hidden>
+    <div class="codebox hidden" id="codeBox">
+      <input id="codeInput" type="password" autocomplete="off" placeholder="Family code" aria-label="Family code">
+      <button id="codeBtn" type="button">Unlock</button>
+    </div>
+    <div class="note" id="photoNote"></div>
+    <div class="guides">
+      <h2>Guides</h2>
+      <div class="row">
+        <button class="boostBtn" id="boostBtn" type="button">🍽️ Eat Specialty boosts</button>
+        <button class="boostBtn" id="paintBtn" type="button">🎨 Berry paint guide</button>
+        <button class="boostBtn" id="litterBtn" type="button">🍂 Litter guide</button>
+        <button class="boostBtn" id="traitBtn" type="button">🏷️ Traits guide</button>
+      </div>
+    </div>
+  </section>
+
+<style>
+  .pic { display:grid; place-items:center; width:100px; height:100px; margin:0 auto 8px; border-radius:18px; background:var(--soft); overflow:hidden; }
+  .pic img { width:100px; height:100px; object-fit:contain; }
+  .forms { display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .formbtn { font:600 13px system-ui, sans-serif; padding:7px 12px; min-height:36px; border-radius:999px; border:2px solid var(--line); background:#fff; color:var(--ink); cursor:pointer; }
+  .formbtn.on { border-color:var(--red); background:#fdecea; color:var(--red-dark); }
+  .pic .sprite { width:100px; height:100px; background-repeat:no-repeat; background-size:1000px 1000px; }
+  .pic .ball { width:52px; height:52px; border-radius:50%; border:4px solid #ddd; position:relative;
+               background:linear-gradient(#f0f0f0 0 46%, #ddd 46% 54%, #fafafa 54%); }
+  .pic .ball::after { content:""; position:absolute; inset:50% auto auto 50%; width:14px; height:14px; margin:-7px; border-radius:50%; background:#fff; border:4px solid #ddd; }
+  .row { display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .name { font-size:24px; font-weight:800; }
+  .form { font-size:15px; font-weight:600; color:var(--muted); }
+  .num { color:var(--muted); font-variant-numeric:tabular-nums; }
+  .tags { display:flex; gap:6px; flex-wrap:wrap; }
+  .tag { font-size:14px; padding:3px 9px; border-radius:999px; background:var(--soft); white-space:nowrap; }
+  .tag.spec { background:var(--warm); }
+  .line { margin:12px 0 0; font-size:15px; }
+  .label { color:var(--muted); }
+  .favs { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:6px; margin-top:6px; }
+  .fav { font:14px system-ui, sans-serif; text-align:left; padding:9px 10px; border-radius:10px; border:0; background:var(--soft); color:var(--ink); }
+  .fav.flavor { background:var(--warm); }
+  .fav.habs { display:inline-block; font-size:15px; margin-left:4px; padding:6px 10px; }
+  .sheet .habinfo { font-size:14px; line-height:1.5; color:var(--ink); }
+  .sheet .twrow { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; margin:3px 0; }
+  .tw { display:inline-block; font-size:12px; font-weight:700; padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .sheet .habinfo .hname { color:var(--ink); font-weight:700; font-size:14px; }
+  .fav.hab { display:inline-block; font-size:15px; margin-left:4px; padding:6px 10px; }
+  .hn { display:inline-block; min-width:26px; text-align:center; font-size:12px; font-weight:800; color:#fff; padding:2px 6px; border-radius:999px; margin-right:8px; }
+  .none { margin-top:12px; padding:10px 12px; border-radius:10px; background:var(--soft); color:var(--muted); font-size:15px; }
+  .hood { margin-top:14px; }
+  .hood h3 { font-size:15px; margin:0 0 6px; }
+  .nb { display:flex; align-items:center; gap:10px; width:100%; text-align:left; border:0; background:var(--soft); border-radius:10px; padding:9px 10px; margin-top:6px; font:14px system-ui, sans-serif; color:var(--ink); }
+  .nb b { font-size:15px; }
+  .nb span { display:block; color:var(--muted); font-size:13px; }
+  .nb .nbpic { flex:none; width:48px; height:48px; border-radius:10px; background:#fff; overflow:hidden; }
+  .nb .nbpic img { width:48px; height:48px; object-fit:contain; }
+  .nb .nbpic .sprite { width:100px; height:100px; background-repeat:no-repeat; background-size:1000px 1000px; transform:scale(.48); transform-origin:0 0; }
+  .nb .nbtxt { flex:1; min-width:0; color:var(--ink); font-size:14px; }
+  .nb .nbtxt b { color:var(--ink); }
+  .nb .nbform { display:inline; font-size:12px; color:var(--muted); }
+  .nb .nbform::before { content:"· "; }
+  hr { border:0; border-top:1px solid var(--line); margin:16px 0 12px; }
+  .cat { font-weight:700; }
+  .desc { margin-top:4px; min-height:3em; }
+  #result { position:relative; }
+  #result::after { content:''; position:absolute; left:0; right:0; top:100%; height:120px; margin-top:14px;
+    background:url(img/ditto_silhouette.webp) center/contain no-repeat; opacity:.05; pointer-events:none; }
+</style>
+  <section id="result" class="hidden"></section>
+</main>
+
+<style>
+  .fab { position:fixed; left:50%; bottom:22px; transform:translateX(-50%); width:84px; height:84px; border-radius:50%;
+         border:6px solid #fff; background:var(--red); color:#fff; font-size:32px; box-shadow:0 6px 18px rgba(0,0,0,.25); cursor:pointer; }
+  .fab:active { transform:translateX(-50%) scale(.96); }
+  .mute { position:fixed; right:16px; bottom:36px; width:56px; height:56px; border-radius:50%; border:4px solid #fff;
+          background:var(--red); color:#fff; font-size:22px; box-shadow:0 4px 12px rgba(0,0,0,.25); cursor:pointer; z-index:5; }
+  .mute:active { transform:scale(.95); }
+  .mute.on { background:#666; }
+  .credits { text-align:center; color:#ffd9d6; font-size:12px; padding:14px 16px 120px; }
+  .credits a { color:#fff; }
+</style>
+<button class="fab hidden" id="fab" aria-label="New search">🔍</button>
+<button class="mute" id="muteBtn" type="button" aria-label="Mute sound" aria-pressed="false">🔊</button>
+
+<style>
+  .fav { cursor:pointer; }
+  .fav::after { content:" ›"; color:var(--muted); }
+  .shade { position:fixed; inset:0; background:rgba(0,0,0,.35); z-index:9; }
+  .sheet { position:fixed; left:0; right:0; bottom:0; max-width:480px; margin:0 auto; max-height:78vh; display:flex; flex-direction:column;
+           background:#fff; border-radius:18px 18px 0 0; box-shadow:0 -8px 24px rgba(0,0,0,.2); z-index:10; }
+  .sheet header { display:flex; align-items:center; gap:10px; padding:16px 18px 10px; border-bottom:1px solid var(--line); }
+  .sheet h2 { flex:1; font-size:18px; margin:0; }
+  .sheet h2 small { color:var(--muted); font-weight:400; font-size:14px; }
+  .sheet .x { width:44px; height:44px; border:0; border-radius:50%; background:var(--soft); font-size:18px; }
+  .sheet .filter { margin:10px 18px 4px; font-size:16px; padding:10px 12px; border:1px solid #ddd; border-radius:10px; }
+  .sheet ul { list-style:none; margin:0; padding:4px 18px 24px; overflow-y:auto; }
+  .sheet li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); font-size:15px; }
+  .sheet li:first-child { border-top:0; }
+  .sheet .back { flex:none; margin:8px 16px calc(12px + env(safe-area-inset-bottom)); align-self:center; font:600 14px system-ui, sans-serif; padding:10px 22px; min-height:44px; border:0; border-radius:999px; background:var(--soft); color:var(--ink); cursor:pointer; }
+  .sheet li.lit, .sheet li.trt { cursor:pointer; }
+  .dots { display:inline-flex; gap:3px; vertical-align:middle; margin-right:6px; }
+  .dot { width:12px; height:12px; border-radius:50%; box-shadow:inset 0 0 0 1px rgba(0,0,0,.25); }
+  .line.traits .tt { font-size:14px; }
+  .sheet .litrow { display:flex; align-items:center; gap:10px; }
+  .sheet .lpic { flex:none; width:32px; height:32px; border-radius:8px; overflow:hidden; background:var(--soft); }
+  .sheet .lpic img { width:32px; height:32px; object-fit:contain; }
+  .sheet .lpic .sprite { width:100px; height:100px; background-repeat:no-repeat; background-size:1000px 1000px; transform:scale(.32); transform-origin:0 0; }
+  .sheet .go { color:var(--muted); }
+  .sheet .nbform { font-size:12px; color:var(--muted); }
+  .sheet .kind { font-size:12px; color:var(--muted); background:var(--soft); padding:2px 8px; border-radius:999px; white-space:nowrap; }
+  .sheet .soon { padding:18px; color:var(--muted); }
+  .sheet li.head { font-weight:700; font-size:13px; color:var(--muted); text-transform:none; padding-top:16px; border-top:0; }
+  .sheet .pr { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted); white-space:nowrap; }
+  .paint { display:inline-block; font-size:12px; font-weight:700; padding:3px 10px; border-radius:999px; box-shadow:inset 0 0 0 1px rgba(0,0,0,.12); }
+</style>
+<div class="shade hidden" id="shade"></div>
+<section class="sheet hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <header><h2 id="sheetTitle"></h2><button class="x" id="sheetClose" type="button" aria-label="Close">✕</button></header>
+  <input class="filter hidden" id="sheetFilter" type="search" placeholder="Filter items…" autocomplete="off">
+  <ul id="sheetList"></ul>
+  <p class="soon hidden" id="sheetSoon"></p>
+  <button class="back" id="sheetBack" type="button">⬅️ Back</button>
+</section>
+<footer class="credits">Unofficial fan project. Pokémon © Nintendo, Game Freak, The Pokémon Company. Data and artwork: PokeAPI · Pokopia sheet by u/inappropriate_salt (with Game8) · Serebii (favorites, flavors, habitat items, litter, traits, Bubbly Basin, Dazzling Decorations and event Pokémon) · Flavor boosts from an r/Pokopia flavor guide. · Ditto silhouette: Free Stencil Gallery.</footer>
+</div>
+
+<!-- Camera site only: config.js sets the scan Worker's address. The public site and the Claude page have no config.js. -->
+<script>window.POKEDEX_CONFIG = window.POKEDEX_CONFIG || {};</script>
+<script src="config.js" onerror="void 0"></script>
+<script>
+{
+const $ = id => document.getElementById(id);
+// Where the page runs: inside Claude (photo scan + JJ's heal jingle) or on the public website (text search, basic chime)
+const ON_CLAUDE = typeof claude !== 'undefined';
+const DATA_V = '20261227'; // bump when data files change, so browsers fetch the new copies
+const heal = ON_CLAUDE ? new Audio('heal.mp3') : new Audio();
+let healReal = false, healBuf = null, healLoading = false;
+let dex = [], byKey = {}, pokopia = {}, favItems = {}, flavorItems = {}, habItems = {}, litter = [], habitats = {}, monHabs = {}, entries = [], active = 0, current = [];
+let audioCtx = null, flickerTimer = null, typeTimer = null, scanId = 0;
+
+// Habitat colors: [strong for the number pill, soft for the button]
+const HAB_COLOR = { Bright:['#e0a100','#fdf1c7'], Humid:['#2f86d6','#dcecfb'], Dark:['#5b4a8b','#e6e1f3'],
+  Warm:['#e2603a','#fde3da'], Dry:['#9a6a3a','#f1e4d4'], Cool:['#1fa3b5','#d8f2f5'] };
+const EMOJI = {
+  type: { Normal:'⚪', Fire:'🔥', Water:'💧', Grass:'🌿', Electric:'⚡', Ice:'❄️', Fighting:'🥊', Poison:'☠️', Ground:'⛰️',
+          Flying:'🪶', Psychic:'🧠', Bug:'🐛', Rock:'🪨', Ghost:'👻', Dragon:'🐉', Dark:'🌑', Steel:'⚙️', Fairy:'🩷' },
+  spec: { Appraise:'🔎', Build:'🔨', Bulldoze:'🚜', Burn:'🔥', Chop:'🪓', Collect:'🪙', Crush:'🥣', DJ:'🎧', 'Dream Island':'🏝️',
+          Eat:'🍽️', Engineer:'🔧', Explode:'💥', Fly:'🪽', Gather:'🧺', 'Gather Honey':'🍯', Generate:'🔋', Grow:'🌱', Hype:'📣',
+          Illuminate:'💡', Litter:'🍂', Paint:'🎨', Party:'🎉', Rarify:'💎', Recycle:'♻️', Scrub:'✨', Search:'👀', Storage:'📦',
+          Teleport:'🌀', Trade:'💰', Transform:'🔄', Trendsetting:'😎', Water:'🚿', Yawn:'🥱', '???':'❓' },
+  habitat: { Bright:'☀️', Dark:'🌙', Warm:'🌡️', Cool:'🧊', Humid:'💦', Dry:'🌵' },
+  flavor: { 'Sweet flavors':'🍬', 'Sour flavors':'🍋', 'Spicy flavors':'🌶️', 'Bitter flavors':'☕', 'Dry flavors':'🥨', Neutral:'⬜' }
+};
+const withEmoji = (map, v) => (map[v] ? map[v] + ' ' : '') + v;
+const flatten = s => s.toLowerCase().replace(/♀/g, 'f').replace(/♂/g, 'm').replace(/[^a-z0-9]/g, '');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = n => '#' + String(n).padStart(4, '0');
+const real = v => v && v !== 'N/a';
+
+// ---------- Data ----------
+function parseCSV(text) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"' && text[i+1] === '"') { cell += '"'; i++; } else if (c === '"') q = false; else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i+1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(x => x.trim()));
+}
+
+async function loadData() {
+  try {
+    dex = await (await fetch('pokedex.json?v=' + DATA_V)).json();
+    const rows = parseCSV(await (await fetch('pokopia_pokemon.csv?v=' + DATA_V)).text());
+    const head = rows.shift().map(h => h.trim());
+    rows.forEach(r => {
+      const o = Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()]));
+      (pokopia[flatten(o.Name)] = pokopia[flatten(o.Name)] || []).push(o);
+    });
+    dex.forEach(p => { byKey[flatten(p.name)] = p; });
+    // Items per favorite category (from Serebii)
+    const fr = parseCSV(await (await fetch('pokopia_favorites.csv?v=' + DATA_V)).text());
+    fr.shift();
+    fr.forEach(([fav, item, kind]) => { (favItems[fav] = favItems[fav] || []).push({ item, kind: (kind || '').trim() }); });
+    Object.values(favItems).forEach(list => list.sort((a, b) => a.item.localeCompare(b.item)));
+    // Foods and drinks per flavor (community infographics)
+    const fl = parseCSV(await (await fetch('pokopia_flavors.csv?v=' + DATA_V)).text());
+    fl.shift();
+    fl.forEach(([flavor, item, kind]) => { (flavorItems[flavor] = flavorItems[flavor] || []).push({ item, kind: (kind || '').trim() }); });
+    // Items that make an area each habitat (Serebii), strongest first
+    const hr = parseCSV(await (await fetch('pokopia_habitat_items.csv?v=' + DATA_V)).text());
+    hr.shift();
+    hr.forEach(([hab, item, kind, fx]) => { if (item) (habItems[hab] = habItems[hab] || []).push({ item, kind: (kind || '').trim(), fx: +fx || 0 }); });
+    Object.values(habItems).forEach(list => list.sort((a, b) => b.fx - a.fx || a.item.localeCompare(b.item)));
+    // Habitat Dex: what each habitat needs, and which Pokémon come to it (Serebii)
+    const hd = parseCSV(await (await fetch('pokopia_habitats.csv?v=' + DATA_V)).text()); hd.shift();
+    hd.forEach(([group, no, name, items, desc]) => { if (name) habitats[name] = { group, no: +no, name, items, desc }; });
+    const hp = parseCSV(await (await fetch('pokopia_habitat_pokemon.csv?v=' + DATA_V)).text()); hp.shift();
+    hp.forEach(([hab, name, form, loc, rarity, time, weather]) => {
+      if (!name) return;
+      const k = flatten(name) + '|' + (form || '');
+      (monHabs[k] = monHabs[k] || []).push({ hab, loc, rarity, time, weather });
+    });
+    // Litter: which Pokémon bring which item (Serebii)
+    const lr = parseCSV(await (await fetch('pokopia_litter.csv?v=' + DATA_V)).text());
+    lr.shift();
+    litter = lr.filter(r => r[0]).map(([item, name, form]) => ({ item, name, form: form || '' }));
+    const ORDER = { Ingredient: 0, Dish: 1, Drink: 2 };
+    Object.values(flavorItems).forEach(list => list.sort((a, b) => ORDER[a.kind] - ORDER[b.kind]));
+    entries = dex.map(p => ({ key: flatten(p.name), label: p.name, p, form: null }));
+    // Pokopia form names are searchable too ("Mosslax" -> Snorlax)
+    Object.values(pokopia).flat().forEach(r => {
+      if (r.Form && byKey[flatten(r.Name)]) entries.push({ key: flatten(r.Form), label: r.Form, p: byKey[flatten(r.Name)], form: r.Form });
+    });
+    $('q').disabled = false;
+  } catch (e) {
+    setNote('Could not load the Pokédex data. Reload the page.', true);
+  }
+}
+
+// ---------- Search with autocomplete ----------
+// Edit distance that also counts two swapped letters as one typo
+function typoDist(a, b) {
+  const m = a.length, n = b.length, d = [];
+  for (let i = 0; i <= m; i++) { d[i] = [i]; }
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) {
+    const c = a[i - 1] === b[j - 1] ? 0 : 1;
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + c);
+    if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+  }
+  return d[m][n];
+}
+function suggest() {
+  const raw = $('q').value.trim(), q = flatten(raw);
+  if (!q) { hideSugs(); return; }
+  let list;
+  if (/^#?\d+$/.test(raw)) {
+    const n = parseInt(raw.replace('#', ''), 10);
+    list = entries.filter(e => !e.form && String(e.p.id).startsWith(String(n)));
+  } else {
+    const starts = entries.filter(e => e.key.startsWith(q)).sort((x, y) => (y.key === q) - (x.key === q));
+    const has = entries.filter(e => !e.key.startsWith(q) && e.key.includes(q));
+    list = starts.concat(has);
+    // Fuzzy search: nothing matched, so show the closest names (typo-tolerant)
+    if (!list.length && q.length >= 3) {
+      const limit = Math.max(1, Math.floor(q.length / 3));
+      list = entries.filter(e => !e.form || e.key !== flatten(e.p.name))
+        .map(e => ({ e, d: Math.min(typoDist(q, e.key), typoDist(q, e.key.slice(0, q.length))) }))
+        .filter(x => x.d <= limit)
+        .sort((x, y) => x.d - y.d || x.e.p.id - y.e.p.id)
+        .slice(0, 5).map(x => x.e);
+    }
+  }
+  current = list.slice(0, 8);
+  active = 0;
+  if (!current.length) { hideSugs(); return; }
+  $('sugs').innerHTML = current.map((e, i) => `
+    <li role="option" data-i="${i}" class="${i === 0 ? 'active' : ''}">
+      <span class="no">${num(e.p.id)}</span>
+      <span class="nm">${esc(e.label)}${e.form ? ` <span class="alt">${esc(e.p.name)}</span>` : ''}</span>
+      ${pokopia[flatten(e.p.name)] ? '<span class="pill">Pokopia</span>' : ''}
+    </li>`).join('');
+  $('sugs').classList.remove('hidden');
+}
+function hideSugs() { $('sugs').classList.add('hidden'); $('sugs').innerHTML = ''; current = []; }
+function highlight() { [...$('sugs').children].forEach((li, i) => li.classList.toggle('active', i === active)); }
+
+$('q').addEventListener('input', suggest);
+$('q').addEventListener('keydown', e => {
+  if (!current.length) return;
+  if (e.key === 'ArrowDown') { active = (active + 1) % current.length; highlight(); e.preventDefault(); }
+  if (e.key === 'ArrowUp') { active = (active - 1 + current.length) % current.length; highlight(); e.preventDefault(); }
+  if (e.key === 'Enter') { e.preventDefault(); pick(current[active]); }
+});
+$('sugs').addEventListener('click', e => {
+  const li = e.target.closest('li');
+  if (li) pick(current[+li.dataset.i]);
+});
+// ---------- Photo scan (Claude looks at the photo) ----------
+// Scan mode: 'claude' inside Claude, 'vision' on the camera site (config.js has scanUrl), none on the public site
+const SCAN_URL = (window.POKEDEX_CONFIG && window.POKEDEX_CONFIG.scanUrl) || '';
+const SCAN_MODE = ON_CLAUDE ? 'claude' : (SCAN_URL ? 'vision' : '');
+if (!SCAN_MODE) ['orLine', 'photoBtn', 'photoNote'].forEach(id => $(id).classList.add('hidden'));
+const store = { get: k => { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } },
+  set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+let scanCode = store.get('scanCode');
+const deviceId = store.get('deviceId') || (() => { const id = (crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2)); store.set('deviceId', id); return id; })();
+async function workerPost(path, body) {
+  const r = await fetch(SCAN_URL.replace(/\/scan$/, '') + path, { method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-Scan-Code': scanCode }, body: JSON.stringify({ device: deviceId, ...body }) });
+  let d = {}; try { d = await r.json(); } catch (e) {}
+  return { status: r.status, d };
+}
+function askCode(msg) {
+  $('codeBox').classList.remove('hidden');
+  setNote(msg || 'Enter the family code to use the camera.', !!msg);
+  setTimeout(() => $('codeInput').focus(), 50);
+}
+$('codeBtn').onclick = async () => {
+  const c = $('codeInput').value.trim();
+  if (!c) return;
+  scanCode = c; setNote('Checking…');
+  try {
+    const { status, d } = await workerPost('/check', {});
+    if (status === 401) { scanCode = ''; askCode('Wrong code. Try again.'); return; }
+    if (status !== 200) { setNote('Couldn’t reach the scanner. Try again later.', true); return; }
+    store.set('scanCode', c); $('codeInput').value = ''; $('codeBox').classList.add('hidden');
+    setNote(`Unlocked! ${d.leftToday} scans left today. Tap Take a photo.`);
+  } catch (e) { setNote('Couldn’t reach the scanner. Try again later.', true); }
+};
+$('codeInput').addEventListener('keydown', e => { if (e.key === 'Enter') $('codeBtn').click(); });
+let sampleFn = null, scanning = false;
+const FORM_NAMES = () => [...new Set(Object.values(pokopia).flat().map(r => r.Form).filter(Boolean))];
+(async () => {
+  try {
+    const s = await claude.use('sample');
+    const lim = s && await s.limits().catch(() => null);
+    if (s && lim && lim.images) sampleFn = s;
+  } catch (e) {}
+})();
+
+function setNote(msg, err) { const n = $('photoNote'); n.textContent = msg; n.classList.toggle('err', !!err); if (msg) n.classList.remove('hidden'); }
+function scanFail(msg) {
+  lights('error'); beep();
+  setNote(msg, true);
+  scanning = false; $('photoBtn').disabled = false;
+}
+// ---------- Mute (voice, jingle, chime and beep) ----------
+let muted = false, healSrc = null;
+try { muted = localStorage.getItem('muted') === '1'; } catch (e) {}
+function drawMute() {
+  $('muteBtn').textContent = muted ? '🔇' : '🔊';
+  $('muteBtn').classList.toggle('on', muted);
+  $('muteBtn').setAttribute('aria-pressed', String(muted));
+  $('muteBtn').setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound');
+}
+$('muteBtn').onclick = () => {
+  muted = !muted;
+  try { localStorage.setItem('muted', muted ? '1' : '0'); } catch (e) {}
+  if (muted) {
+    try { speechSynthesis.cancel(); } catch (e) {}
+    try { heal.pause(); } catch (e) {}
+    try { if (healSrc) healSrc.stop(); } catch (e) {}
+    flicker(false);
+  }
+  drawMute();
+};
+drawMute();
+function beep() {
+  if (muted) return;
+  try {
+    if (!audioCtx) return;
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'square'; o.frequency.value = 220; g.gain.value = 0.12;
+    o.connect(g).connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.35);
+  } catch (e) {}
+}
+
+$('photoBtn').onclick = () => {
+  if (scanning) return;
+  if (SCAN_MODE === 'vision' && !scanCode) { askCode(); return; }
+  if (SCAN_MODE === 'claude' && !sampleFn) { setNote('Photo scanning isn’t available here. Use search instead.', true); return; }
+  unlockAudio();
+  // iPhone: wake the jingle on this tap so it may play when the result arrives
+  try { healReal = false; heal.muted = true; const pr = heal.play(); if (pr) pr.then(() => { if (!healReal) { heal.pause(); heal.currentTime = 0; } heal.muted = false; }).catch(() => { heal.muted = false; }); } catch (e) {}
+  $('photoFile').value = '';
+  $('photoFile').click();
+};
+
+$('photoFile').onchange = async () => {
+  try { if (audioCtx && audioCtx.state !== 'running') audioCtx.resume(); } catch (e) {}
+  const file = $('photoFile').files[0];
+  if (!file) return;
+  if (SCAN_MODE === 'vision') { visionScan(file); return; }
+  if (!sampleFn) return;
+  scanning = true; $('photoBtn').disabled = true;
+  lights('scan');
+  setNote('Scanning…');
+  const prompt = 'You are a Pokédex. Identify the Pokémon in this photo. It may be a plush, card, figure, toy, drawing, screenshot or game screen. '
+    + 'Pokémon Pokopia has these special forms: ' + FORM_NAMES().join(', ') + '. '
+    + 'Reply with only JSON: {"name": "<official English species name, e.g. Snorlax, or null if no Pokémon is visible>", '
+    + '"form": "<one of the Pokopia form names above if the photo clearly shows it, else null>", '
+    + '"confidence": "high" | "medium" | "low"}. If several Pokémon are visible, pick the most prominent one.';
+  try {
+    const r = await sampleFn.json(prompt, { images: [file] });
+    const name = r && typeof r.name === 'string' ? r.name : null;
+    if (!name) { scanFail('No Pokémon detected. Try again.'); return; }
+    if (r.confidence === 'low') { scanFail('Not sure. Try again.'); return; }
+    let p = byKey[flatten(name)], form = null;
+    if (typeof r.form === 'string' && r.form) {
+      const alias = entries.find(e => e.form && flatten(e.form) === flatten(r.form));
+      if (alias) { p = alias.p; form = alias.form; }
+    }
+    if (!p) { const alias = entries.find(e => e.key === flatten(name)); if (alias) { p = alias.p; form = alias.form; } }
+    if (!p) { scanFail('Not sure. Try again.'); return; }
+    scanning = false; $('photoBtn').disabled = false;
+    setNote('');
+    show(p, form);
+  } catch (e) {
+    const code = e && e.code;
+    if (code === 'not_granted' || code === 'sampling_disabled' || code === 'images_unavailable' || code === 'not_declared') {
+      sampleFn = null; scanFail('Photo scanning is turned off for this page. Use search instead.');
+    } else if (code === 'rate_limited') scanFail('Too many scans right now. Try again in a bit.');
+    else if (code === 'image_rejected') scanFail('That photo couldn’t be read. Try another one.');
+    else scanFail('Scan failed. Try again.');
+  }
+};
+
+// ---------- Photo scan, camera site (Google Vision through the Worker) ----------
+async function shrinkPhoto(file, max = 768) {
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas');
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.8).split(',')[1];
+  } finally { URL.revokeObjectURL(url); }
+}
+// Turn Google's guesses ("Pikachu", "Snorlax plush", "Mosslax") into one Pokémon, or say it isn't sure
+function pickPokemon(res) {
+  // Form names that are ordinary words (Male, West, Curly…) would match random captions, so only named forms count
+  const PLAIN = new Set(['male', 'female', 'west', 'east', 'curly', 'droopy', 'stretchy', 'amped', 'lowkey', 'paldean']);
+  const keys = new Map(entries.filter(e => !(e.form && PLAIN.has(e.key))).map(e => [e.key, e]));
+  const score = new Map();
+  const add = (text, w) => {
+    const words = String(text).toLowerCase().split(/[\s,/()|_]+/).filter(Boolean).map(flatten).filter(Boolean);
+    const found = new Set();
+    for (let n = 3; n >= 1; n--) for (let i = 0; i + n <= words.length; i++) {
+      const k = words.slice(i, i + n).join('');
+      if (k.length >= 3 && keys.has(k)) found.add(k);
+    }
+    found.forEach(k => score.set(k, (score.get(k) || 0) + w));
+  };
+  (res.entities || []).forEach(e => add(e.name, Math.max(0.1, e.score || 0)));
+  (res.bestGuess || []).forEach(l => add(l, 1));
+  const ranked = [...score.entries()].sort((a, b) => b[1] - a[1]);
+  if (!ranked.length) return { none: true };
+  const [top, second] = ranked;
+  // A Pokopia form name (Mosslax) beats its species (Snorlax) when both show up
+  const te = keys.get(top[0]);
+  if (second && !te.form) { const se = keys.get(second[0]); if (se.form && se.p === te.p) return { e: se }; }
+  if (second && second[1] >= top[1] * 0.8 && keys.get(second[0]).p !== te.p) return { unsure: true };
+  return { e: te };
+}
+async function visionScan(file) {
+  scanning = true; $('photoBtn').disabled = true;
+  lights('scan'); setNote('Scanning…');
+  try {
+    const image = await shrinkPhoto(file);
+    const { status, d } = await workerPost('/scan', { image });
+    if (status === 401) { scanCode = ''; store.set('scanCode', ''); scanFail('The family code changed. Enter the new one.'); askCode('The family code changed. Enter the new one.'); return; }
+    if (status === 429) { scanFail(`Daily limit reached (${d.limit || 10} scans). Try again tomorrow.`); return; }
+    if (status === 503) { scanFail('Scans are paused until next month. Use search instead.'); return; }
+    if (status !== 200) { scanFail('Scan failed. Try again.'); return; }
+    const pick = pickPokemon(d);
+    if (pick.none) { scanFail('No Pokémon detected. Try again.'); return; }
+    if (pick.unsure) { scanFail('Not sure. Try again.'); return; }
+    scanning = false; $('photoBtn').disabled = false;
+    setNote(typeof d.leftToday === 'number' ? `${d.leftToday} scans left today` : '');
+    show(pick.e.p, pick.e.form || null);
+  } catch (e) { scanFail('Scan failed. Try again.'); }
+}
+
+// ---------- Lights, lens, sound ----------
+function lights(state) {
+  ['lr','ly','lg'].forEach(id => $(id).className = 'light ' + id[1]);
+  if (state === 'ok') $('lg').classList.add('on');
+  if (state === 'scan') $('ly').classList.add('on', 'blink');
+  if (state === 'error') $('lr').classList.add('on', 'blink');
+}
+function flicker(on) {
+  clearInterval(flickerTimer); $('lens').style.filter = '';
+  if (on) flickerTimer = setInterval(() => { $('lens').style.filter = `brightness(${(1 + Math.random() * 0.7).toFixed(2)})`; }, 90);
+}
+// Basic original chime for the public website: a short rising arpeggio
+function playChime(done) {
+  try {
+    if (!audioCtx) throw 0;
+    if (audioCtx.state !== 'running') audioCtx.resume();
+    const t0 = audioCtx.currentTime + 0.05;
+    [[523.25, 0], [659.25, 0.13], [783.99, 0.26], [1046.5, 0.39], [783.99, 0.6], [1046.5, 0.72]].forEach(([f, at], i, a) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.value = f;
+      const len = i === a.length - 1 ? 0.6 : 0.18, t = t0 + at;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.25, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
+      o.connect(g).connect(audioCtx.destination); o.start(t); o.stop(t + len + 0.05);
+    });
+    setTimeout(done, 1450);
+  } catch (e) { done(); }
+}
+function unlockAudio() {
+  try {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    if (ON_CLAUDE && !healBuf && !healLoading) {
+      healLoading = true;
+      fetch('heal.mp3').then(r => r.arrayBuffer())
+        .then(ab => new Promise((ok, no) => audioCtx.decodeAudioData(ab, ok, no)))
+        .then(b => { healBuf = b; }).catch(() => { healLoading = false; });
+    }
+  } catch (e) {}
+  // iPhone: the voice must be woken by a tap before it may speak later
+  try { speechSynthesis.cancel(); speechSynthesis.speak(new SpeechSynthesisUtterance(' ')); } catch (e) {}
+}
+function speak(text, el, desc, id) {
+  if (muted || !('speechSynthesis' in window)) { typeOut(el, desc); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.voice = speechSynthesis.getVoices().find(v => v.name.includes('David')) || null;
+  u.pitch = 0.4; u.rate = 1.05;
+  let started = false;
+  const stop = () => { if (id === scanId) flicker(false); };
+  const start = () => {
+    if (started || id !== scanId) return;
+    started = true; flicker(true); typeOut(el, desc);
+    setTimeout(stop, text.length * 75 + 1500);
+  };
+  u.onstart = start; u.onend = u.onerror = stop;
+  setTimeout(start, 1200);
+  speechSynthesis.speak(u);
+}
+function typeOut(el, text) {
+  clearInterval(typeTimer);
+  let i = 0;
+  typeTimer = setInterval(() => { el.textContent = text.slice(0, ++i); if (i >= text.length) clearInterval(typeTimer); }, 55);
+}
+
+// ---------- Good neighbours ----------
+function neighbours(row) {
+  if (!row || !real(row['Ideal Habitat'])) return [];
+  const mine = favList(row);
+  const seen = new Set();
+  return Object.values(pokopia).flat()
+    .filter(r => r.Name !== row.Name && r['Ideal Habitat'] === row['Ideal Habitat'])
+    .map(r => ({ r, shared: favList(r).filter(f => mine.includes(f)) }))
+    .filter(x => x.shared.length && !seen.has(x.r.Name) && seen.add(x.r.Name))
+    .sort((a, b) => b.shared.length - a.shared.length || parseFloat(a.r['Pokopia #']) - parseFloat(b.r['Pokopia #']))
+    .slice(0, 3);
+}
+// Pictures: 11 sheets of 100 (10 x 10 grid, 100 px cells)
+const spriteStyle = id => { const c = (id - 1) % 100; return `background-image:url(img/sheet_${Math.floor((id - 1) / 100)}.webp);background-position:-${(c % 10) * 100}px -${Math.floor(c / 10) * 100}px`; };
+const nbPic = r => {
+  if (r.Picture) return `<img src="img/${esc(r.Picture)}" alt="" width="48" height="48">`;
+  const q = byKey[flatten(r.Name)];
+  return q ? `<span class="sprite" style="display:block;${spriteStyle(q.id)}"></span>` : '';
+};
+const habsFor = r => r ? (monHabs[flatten(r.Name) + '|' + (r.Form || '')] || []) : [];
+// Time and weather pills: [background, text, emoji]
+const TW = { Morning:['#bfe6f7','#0b3a4f','🌅'], Day:['#1e88e5','#fff','🌞'], Evening:['#fb8c00','#fff','🌇'], Night:['#a77fd0','#fff','🌙'],
+  Sun:['#fdd835','#3a3000','☀️'], Cloud:['#1e88e5','#fff','☁️'], Rain:['#a77fd0','#fff','🌧️'] };
+const ALL_AREAS = ['Withered Wastelands', 'Bleak Beach', 'Rocky Ridges', 'Sparkling Skylands', 'Palette Town', 'Cloud Island'];
+function habDetail(h) {
+  const t = h.time.split(', ').filter(Boolean), w = h.weather.split(', ').filter(Boolean), l = h.loc.split(', ').filter(Boolean);
+  const STARS = { 'Common': 1, 'Uncommon': 2, 'Rare': 3, 'Very Rare': 4 };
+  const pills = (list, all, anyText, anyEmoji) => list.length >= all
+    ? `<span class="tw" style="background:#ececec;color:#444">${anyEmoji} ${anyText}</span>`
+    : list.map(x => { const c = TW[x] || ['#ddd', '#333', '']; return `<span class="tw" style="background:${c[0]};color:${c[1]}">${c[2]} ${esc(x)}</span>`; }).join('');
+  const when = [pills(t, 4, 'Any time', '🕐'), pills(w, 3, 'Any weather', '🌦️'),
+    h.rarity ? esc('⭐'.repeat(STARS[h.rarity] || 1) + ' ' + h.rarity) : ''].filter(Boolean).join(' ');
+  const where = ALL_AREAS.every(a => l.includes(a)) ? 'Any area' + (l.includes('Bubbly Basin') ? ', Bubbly Basin' : '') : l.join(', ');
+  return { when, where };
+}
+function openMonHabs(row) {
+  const list = [];
+  if (real(row.Location)) list.push({ item: '', html: `<span class="habinfo"><b class="hname">First found:</b> ${esc(row.Location)}</span>` });
+  habsFor(row).forEach(h => {
+    const info = habitats[h.hab] || { items: '' }, d = habDetail(h);
+    const needs = info.items.split('; ').filter(Boolean).map(x => x.replace(/ x(\d+)$/, ' ×$1')).join(', ');
+    list.push({ item: h.hab + ' ' + needs, html: `<span class="habinfo"><b class="hname">${esc(h.hab)}</b><br>Needs: ${esc(needs)}<br><span class="twrow">${d.when}</span><br>📍 ${esc(d.where)}</span>` });
+  });
+  openSheet('🏡 ' + (row.Form || row.Name) + ' habitats', list, '', true);
+}
+const favList = r => [1, 2, 3, 4, 5].map(i => r['Favorite ' + i]).filter(real);
+
+// ---------- Result ----------
+function pick(entry) {
+  if (!entry) return;
+  unlockAudio();
+  hideSugs();
+  $('q').blur();
+  show(entry.p, entry.form);
+}
+
+let curP = null, curRow = null;
+// Builds the card for one Pokémon and one Pokopia row; returns the description element
+function renderCard(p, row) {
+  curRow = row;
+  const rows = pokopia[flatten(p.name)] || [];
+  const specs = row ? row.Specialty.split(',').map(s => s.trim()).filter(real) : [];
+  const hood = neighbours(row);
+  const pic = row && row.Picture
+    ? `<img src="img/${esc(row.Picture)}" alt="${esc(row.Form || p.name)}" width="100" height="100">`
+    : `<div class="sprite" role="img" aria-label="${esc(p.name)}" style="${spriteStyle(p.id)}"></div>`;
+  $('result').innerHTML = `
+    <div class="pic">${pic}</div>
+    <div class="row">
+      <span class="name">${esc(p.name)}${row && row.Form ? ` <span class="form">${esc(row.Form)}</span>` : ''}</span>
+      <span class="num">${num(p.id)}</span>
+    </div>
+    ${rows.length > 1 ? `<div class="forms">${rows.map((r, i) =>
+      `<button class="formbtn${r === row ? ' on' : ''}" type="button" data-i="${i}">${esc(r.Form || p.name)}</button>`).join('')}</div>` : ''}
+    <div class="row" style="margin-top:6px">
+      <div class="tags">${p.types.map(t => `<span class="tag">${esc(withEmoji(EMOJI.type, t))}</span>`).join('')}</div>
+      <div class="tags">${specs.map(s => `<span class="tag spec">${esc(withEmoji(EMOJI.spec, s))}</span>`).join('')}</div>
+    </div>
+    ${row ? `
+      ${real(row['Ideal Habitat']) ? `<p class="line"><span class="label">Habitat:</span> ${habItems[row['Ideal Habitat']]
+        ? `<button class="fav hab" type="button" data-hab="${esc(row['Ideal Habitat'])}" style="background:${(HAB_COLOR[row['Ideal Habitat']] || [])[1] || ''}">${esc(withEmoji(EMOJI.habitat, row['Ideal Habitat']))}</button>`
+        : esc(withEmoji(EMOJI.habitat, row['Ideal Habitat']))}</p>` : ''}
+      ${favList(row).length ? `
+        <p class="line label">Favorites:</p>
+        <div class="favs">
+          ${favList(row).map(f => `<button class="fav" type="button" data-fav="${esc(f)}">${esc(f)}</button>`).join('')}
+          ${real(row.Flavor) ? `<button class="fav flavor" type="button" data-flavor="${esc(row.Flavor)}">${esc(withEmoji(EMOJI.flavor, row.Flavor))}</button>` : ''}
+        </div>` : ''}
+      ${habsFor(row).length ? `<p class="line"><span class="label">Habitats:</span> <button class="fav habs" type="button" data-habs="1">🏡 ${habsFor(row).length} habitat${habsFor(row).length > 1 ? 's' : ''}</button></p>` : ''}
+      ${real(row.Location) ? `<p class="line"><span class="label">First found:</span> ${esc(row.Location)}</p>` : ''}
+      ${(row.Colors || row.Traits) ? `<p class="line traits"><span class="label">Traits:</span> ${traitDots(row.Colors)}${row.Traits ? `<span class="tt">${esc(row.Traits.split(', ').join(' · '))}</span>` : ''}</p>` : ''}
+      ${hood.length ? `
+        <div class="hood"><h3>Good neighbours</h3>
+          ${hood.map(x => `<button class="nb" type="button" data-name="${esc(x.r.Name)}" data-form="${esc(x.r.Form)}">
+            <span class="nbpic">${nbPic(x.r)}</span>
+            <span class="nbtxt"><b>${esc(x.r.Name)}</b>${x.r.Form ? ` <small class="nbform">${esc(x.r.Form)}</small>` : ''}
+            <span>Both like: ${esc(x.shared.join(', '))}</span></span></button>`).join('')}
+        </div>` : ''}
+    ` : `<div class="none">No Pokopia record found. This Pokémon has not settled yet.</div>`}
+    <hr>
+    <div class="cat">${esc(p.genus)}</div>
+    <div class="desc" id="desc"></div>`;
+  return $('desc');
+}
+
+function show(p, form) {
+  const id = ++scanId;
+  try { speechSynthesis.cancel(); } catch (e) {}
+  flicker(false); clearInterval(typeTimer);
+  curP = p;
+  const rows = pokopia[flatten(p.name)] || [];
+  const row = (form && rows.find(r => r.Form === form)) || rows[0] || null;
+  const desc = (row && row.Description) || p.desc;
+  const specs = row ? row.Specialty.split(',').map(s => s.trim()).filter(real) : [];
+  const el = renderCard(p, row);
+
+  $('home').classList.add('hidden');
+  $('result').classList.remove('hidden');
+  $('fab').classList.remove('hidden');
+  window.scrollTo(0, 0);
+  lights('ok');
+
+  const line = `${p.name}, the ${p.genus}. ${desc} ` +
+    (row ? (specs.length ? `Specialties: ${specs.join(' and ')}.` : '') : 'No Pokopia record found. This Pokémon has not settled yet.');
+  let spoken = false;
+  const go = () => { if (!spoken && id === scanId) { spoken = true; speak(line, el, desc, id); } };
+  if (muted) { go(); return; }
+  if (!ON_CLAUDE) { playChime(go); return; }
+  if (healBuf && audioCtx) {
+    try {
+      if (audioCtx.state !== 'running') audioCtx.resume();
+      healReal = true; try { heal.pause(); } catch (e) {}
+      const src = audioCtx.createBufferSource();
+      src.buffer = healBuf; src.connect(audioCtx.destination);
+      src.onended = go; src.start(); healSrc = src;
+      setTimeout(go, 4000);
+      return;
+    } catch (e) {}
+  }
+  try {
+    healReal = true; heal.muted = false;
+    heal.currentTime = 0;
+    heal.onended = go;
+    const pr = heal.play();
+    if (pr) pr.catch(go);
+  } catch (e) { go(); }
+  setTimeout(go, 4000);
+}
+
+// Switching forms only updates the screen; the Dex voice keeps talking
+function switchForm(i) {
+  const rows = pokopia[flatten(curP.name)] || [];
+  const row = rows[i];
+  if (!row) return;
+  clearInterval(typeTimer);
+  const y = window.scrollY;
+  const el = renderCard(curP, row);
+  el.textContent = row.Description || curP.desc;
+  window.scrollTo(0, y);
+}
+
+// ---------- Favorite item lists (the voice keeps talking) ----------
+let sheetItems = [];
+const FLAVOR_BOOST = {
+  'Sweet flavors': 'boosted chance of Ancient Artifacts', 'Dry flavors': 'boosted chance of Lugia & Ho-Oh',
+  'Bitter flavors': 'boosted chance of finding rare items', 'Sour flavors': 'boosted chance of good shop items',
+  'Neutral': 'boosted rate of friendship gain', 'Spicy flavors': 'boosted chance of habitat spawns'
+};
+function openSheet(title, items, soonText, noCount) {
+  sheetBackFn = null; $('sheetBack').textContent = '⬅️ Back';
+  const n = (items || []).filter(x => !x.head).length;
+  $('sheetTitle').innerHTML = esc(title) + (items && !noCount ? ` <small>${n} ${noCount === false ? 'Pokémon' : 'items'}</small>` : '');
+  sheetItems = items || [];
+  $('sheetFilter').value = '';
+  $('sheetFilter').classList.toggle('hidden', !items || items.length < 12 || noCount);
+  $('sheetSoon').classList.toggle('hidden', !soonText);
+  $('sheetSoon').textContent = soonText || '';
+  drawSheet();
+  $('shade').classList.remove('hidden'); $('sheet').classList.remove('hidden');
+  $('sheetList').scrollTop = 0;
+}
+function drawSheet() {
+  const q = $('sheetFilter').value.trim().toLowerCase();
+  const hit = x => (x.item || '').toLowerCase().includes(q);
+  $('sheetList').innerHTML = sheetItems.filter((x, i) => {
+      if (!q) return true;
+      if (!x.head) return hit(x);
+      for (let j = i + 1; j < sheetItems.length && !sheetItems[j].head; j++) if (hit(sheetItems[j])) return true;
+      return false;
+    })
+    .map(x => x.head ? `<li class="head">${esc(x.head)}</li>`
+      : x.html ? `<li${x.attrs || ''}>${x.html}</li>`
+      : `<li><span>${esc(x.item)}</span>${x.kind ? `<span class="kind">${esc(x.kind)}</span>` : ''}</li>`).join('');
+}
+const TRAIT_COLORS = { Red:'#e53935', Blue:'#1e88e5', Green:'#43a047', Pink:'#f48fb1', Yellow:'#fdd835', White:'#ffffff',
+  Black:'#212121', Purple:'#8e24aa', Brown:'#795548', Gray:'#9e9e9e', Orange:'#fb8c00' };
+const traitDots = c => c ? `<span class="dots">${c.split(', ').map(x => `<span class="dot" title="${esc(x)}" style="background:${TRAIT_COLORS[x] || '#ccc'}"></span>`).join('')}</span>` : '';
+let sheetBackFn = null;
+function closeSheet() { sheetBackFn = null; $('shade').classList.add('hidden'); $('sheet').classList.add('hidden'); }
+$('sheetFilter').addEventListener('input', drawSheet);
+const BOOST_SHORT = [['🍬 Sweet','Ancient Artifacts'],['🥨 Dry','Lugia & Ho-Oh'],['☕ Bitter','Rare items'],
+  ['🍋 Sour','Good shop items'],['⬜ Neutral','Friendship'],['🌶️ Spicy','Habitat spawns']];
+// Paint colors: [background, text]
+const PAINT_COLORS = {
+  Red:['#e53935','#fff'], Blue:['#1e88e5','#fff'], Green:['#43a047','#fff'], Pink:['#f48fb1','#3a1020'], Cyan:['#26c6da','#06343a'],
+  Yellow:['#fdd835','#3a3000'], White:['#ffffff','#333'], Black:['#212121','#fff'], Orange:['#fb8c00','#fff'], Purple:['#8e24aa','#fff'],
+  Brown:['#795548','#fff'], Aquamarine:['#7fe5cf','#0b3a30'], Rose:['#ec407a','#fff'], Lime:['#c0ca33','#2c3000'], Beige:['#e8d9b5','#3a3020'],
+  Plum:['#8e4585','#fff'], Navy:['#283593','#fff'], Gray:['#9e9e9e','#fff']
+};
+const paint = c => `<span class="paint" style="background:${PAINT_COLORS[c][0]};color:${PAINT_COLORS[c][1]}">${c}</span>`;
+const PAINT_BERRIES = [['Leppa Berry','Red','⚪'],['Chesto Berry','Blue','⚪'],['Lum Berry','Green','⚪'],
+  ['Pecha Berry','Pink','⚫'],['Rawst Berry','Cyan','⚫'],['Aspear Berry','Yellow','⚫']];
+const PAINT_MIXES = [['Orange','Red','Yellow'],['Purple','Pink','Blue'],['Brown','Red','Green'],['Aquamarine','Green','Cyan'],
+  ['Rose','Red','Pink'],['Lime','Green','Yellow'],['Beige','White','Black'],['Plum','Red','Blue'],['Navy','Blue','Black'],['Gray','Blue','White']];
+$('paintBtn').onclick = () => openSheet('🎨 Berry paint guide', [
+  { head: 'Berries' },
+  ...PAINT_BERRIES.map(([b, c, bonus]) => ({ item: b, html: `<span>${b}</span><span class="pr">${paint(c)} <small>${bonus} bonus</small></span>` })),
+  { head: 'Mixing' },
+  ...PAINT_MIXES.map(([r, a, b]) => ({ item: r, html: `<span>${paint(r)}</span><span class="pr">${paint(a)} + ${paint(b)}</span>` }))
+], 'Each berry always gives its paint, with a chance of bonus white ⚪ or black ⚫.', true);
+$('litterBtn').onclick = () => {
+  const groups = {};
+  litter.forEach(x => (groups[x.item] = groups[x.item] || []).push(x));
+  const list = [];
+  Object.keys(groups).sort((a, b) => a.localeCompare(b)).forEach(item => {
+    list.push({ head: `${item} (${groups[item].length})` });
+    groups[item].sort((a, b) => a.name.localeCompare(b.name)).forEach(x => {
+      const rows = pokopia[flatten(x.name)] || [];
+      const row = rows.find(r => (r.Form || '') === x.form) || rows[0];
+      list.push({ item: `${x.name} ${x.form} ${item}`,
+        attrs: row ? ` class="lit" data-name="${esc(x.name)}" data-form="${esc(x.form)}"` : '',
+        html: `<span class="litrow"><span>${esc(x.name)}${x.form ? ` <small class="nbform">${esc(x.form)}</small>` : ''}</span></span>${row ? '<span class="go">›</span>' : ''}` });
+    });
+  });
+  openSheet('🍂 Litter guide', list, '', false);
+};
+// Traits guide: pick a color or trait, then see every Pokémon that has it
+function pokopiaRows() {
+  const seen = new Set(), out = [];
+  Object.values(pokopia).forEach(rows => rows.forEach(r => { const k = r.Name + '|' + (r.Form || ''); if (!seen.has(k)) { seen.add(k); out.push(r); } }));
+  return out;
+}
+function openTraits() {
+  const rows = pokopiaRows(), count = {}, kind = {};
+  rows.forEach(r => {
+    (r.Colors ? r.Colors.split(', ') : []).forEach(c => { count[c] = (count[c] || 0) + 1; kind[c] = 'color'; });
+    (r.Traits ? r.Traits.split(', ') : []).forEach(t => { count[t] = (count[t] || 0) + 1; kind[t] = 'trait'; });
+  });
+  const keys = Object.keys(count).sort((a, b) => a.localeCompare(b));
+  const row = k => ({ item: k, attrs: ` class="trt" data-trait="${esc(k)}"`,
+    html: `<span class="litrow">${kind[k] === 'color' ? traitDots(k) : ''}<span>${esc(k)}</span></span><span class="go">${count[k]} ›</span>` });
+  openSheet('🏷️ Traits guide', [{ head: 'Colors' }, ...keys.filter(k => kind[k] === 'color').map(row),
+    { head: 'Traits' }, ...keys.filter(k => kind[k] === 'trait').map(row)], '', true);
+  $('sheetFilter').classList.remove('hidden');
+}
+function openTrait(t) {
+  const list = pokopiaRows().filter(r => (r.Colors + ', ' + r.Traits).split(', ').includes(t))
+    .sort((a, b) => a.Name.localeCompare(b.Name) || (a.Form || '').localeCompare(b.Form || ''))
+    .map(r => ({ item: `${r.Name} ${r.Form || ''}`, attrs: ` class="lit" data-name="${esc(r.Name)}" data-form="${esc(r.Form || '')}"`,
+      html: `<span class="litrow"><span>${esc(r.Name)}${r.Form ? ` <small class="nbform">${esc(r.Form)}</small>` : ''}</span></span><span class="go">›</span>` }));
+  openSheet('🏷️ ' + t, list, '', false);
+  sheetBackFn = openTraits;
+  $('sheetBack').textContent = '⬅️ All traits';
+}
+$('traitBtn').onclick = openTraits;
+$('sheetList').addEventListener('click', e => {
+  const tr = e.target.closest('li.trt');
+  if (tr) { openTrait(tr.dataset.trait); return; }
+  const li = e.target.closest('li.lit');
+  if (!li) return;
+  const p = byKey[flatten(li.dataset.name)];
+  if (p) { closeSheet(); unlockAudio(); show(p, li.dataset.form || null); }
+});
+$('boostBtn').onclick = () => openSheet('🍽️ Eat Specialty boosts', BOOST_SHORT.map(([item, kind]) => ({ item, kind })), '', true);
+$('sheetClose').onclick = closeSheet;
+$('sheetBack').onclick = () => sheetBackFn ? sheetBackFn() : closeSheet();
+$('shade').onclick = closeSheet;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+$('result').addEventListener('click', e => {
+  const fb = e.target.closest('.formbtn');
+  if (fb) { switchForm(+fb.dataset.i); return; }
+  const f = e.target.closest('.fav');
+  if (f && f.dataset.habs) { openMonHabs(curRow); return; }
+  if (f && f.dataset.hab) {
+    const h = f.dataset.hab, col = (HAB_COLOR[h] || ['#888'])[0];
+    openSheet(withEmoji(EMOJI.habitat, h) + ' items', (habItems[h] || []).map(x => ({ item: x.item,
+      html: `<span><span class="hn" style="background:${col}">+${x.fx}</span>${esc(x.item)}</span>${x.kind ? `<span class="kind">${esc(x.kind)}</span>` : ''}` })),
+      `Higher numbers make the area more ${h}.`);
+    return;
+  }
+  if (f && f.dataset.fav) { openSheet(f.dataset.fav, favItems[f.dataset.fav] || []); return; }
+  if (f && f.dataset.flavor) {
+    const fx = FLAVOR_BOOST[f.dataset.flavor];
+    openSheet(f.dataset.flavor, (flavorItems[f.dataset.flavor] || []).map(x => ({ item: x.item, kind: '' })), '');
+    return;
+  }
+  const b = e.target.closest('.nb');
+  if (!b) return;
+  const p = byKey[flatten(b.dataset.name)];
+  if (p) { unlockAudio(); show(p, b.dataset.form || null); }
+});
+
+$('fab').onclick = () => {
+  scanId++;
+  try { speechSynthesis.cancel(); heal.pause(); } catch (e) {}
+  flicker(false); clearInterval(typeTimer); lights('idle');
+  $('result').classList.add('hidden');
+  $('fab').classList.add('hidden');
+  $('home').classList.remove('hidden');
+  $('q').value = ''; hideSugs();
+  window.scrollTo(0, 0);
+  $('q').focus();
+};
+
+$('q').disabled = true;
+try { speechSynthesis.getVoices(); } catch (e) {}
+loadData();
+}
+</script>
+</body>
+</html>

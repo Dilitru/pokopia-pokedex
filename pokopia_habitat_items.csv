@@ -1,0 +1,243 @@
+Habitat,Item,Category,Effect
+Bright,Gaming fridge,Decoration,3
+Bright,Gaming chair,Relaxation,3
+Bright,Gaming bed,Relaxation,3
+Bright,Stone fireplace,Relaxation,4
+Bright,Campfire,Relaxation,5
+Bright,Torch,Relaxation,4
+Bright,Slender candle,Decoration,3
+Bright,Eerie candle,Decoration,3
+Bright,Wall torch,Decoration,4
+Bright,Firepit,Decoration,4
+Bright,Bonfire,Decoration,4
+Bright,Vending machine,Toy,4
+Bright,Small stage,Toy,4
+Bright,Raichu sign,Decoration,4
+Bright,Wireless power-transmitter switch,,3
+Bright,Wireless power transmitter,,3
+Bright,Mushroom streetlight,Decoration,5
+Bright,Town streetlight,Decoration,5
+Bright,Harbor streetlight,Decoration,5
+Bright,Chic streetlight,Decoration,5
+Bright,Double streetlight,Decoration,5
+Bright,Mushroom lamp,Decoration,5
+Bright,Plain lamp,Decoration,5
+Bright,Desk light,Decoration,5
+Bright,Poké Ball light,Decoration,5
+Bright,Berry table lamp,Decoration,5
+Bright,Cute lamp,Decoration,5
+Bright,Poké Ball lamp,Decoration,5
+Bright,Model planet,Toy,4
+Bright,Red meteor lamp,Decoration,5
+Bright,Orange meteor lamp,Decoration,5
+Bright,Yellow meteor lamp,Decoration,5
+Bright,Green meteor lamp,Decoration,5
+Bright,Blue meteor lamp,Decoration,5
+Bright,Indigo meteor lamp,Decoration,5
+Bright,Violet meteor lamp,Decoration,5
+Bright,Luxury lamp,Decoration,5
+Bright,Garden light,Decoration,5
+Bright,Lantern,Decoration,5
+Bright,Seedot Lamp,Decoration,5
+Bright,Mirror ball,Decoration,5
+Bright,Wall light,Decoration,5
+Bright,Shell lamp,Decoration,5
+Bright,Fluorescent light,Decoration,5
+Bright,Gaming light,Decoration,5
+Bright,Resort light,Decoration,5
+Bright,String lights,Decoration,5
+Bright,Pop art lamp,Decoration,5
+Bright,Berry hanging lamp,Decoration,5
+Bright,Surface light,Decoration,5
+Bright,Spotlight,Decoration,5
+Bright,Antique chandelier,Decoration,5
+Bright,Crystal cluster,,4
+Bright,Poké Ball Wall,,5
+Bright,Neon flooring,Road,5
+Bright,Cyber flooring,Road,3
+Bright,Cube light,,5
+Bright,Jirachi lamp,Decoration,5
+Bright,Portal pod,,3
+Bright,Tall coral,,3
+Bright,Tall coral (Purple),,3
+Bright,Shop fridge,Decoration,3
+Bright,Servers,Decoration,3
+Bright,Cycle shop sign,Decoration,5
+Bright,Supermarket sign,Decoration,5
+Bright,Café sign,Decoration,5
+Bright,Restaurant sign,Decoration,5
+Bright,Gift shop sign,Decoration,5
+Bright,Wireless power-transmitter post,,3
+Bright,Wireless power-transmitter switch post,,3
+Bright,Dangling streetlight,Decoration,5
+Bright,Pearl streetlight,Decoration,5
+Bright,Lampion,Decoration,4
+Bright,Cursola light,Decoration,5
+Bright,Chain lamp,Decoration,5
+Bright,Pathway light (line),,3
+Bright,Pathway light (single),,3
+Bright,Pathway light (corner),,3
+Bright,Digital wall,,3
+Bright,Floating lantern,Decoration,5
+Bright,Trevenant streetlight,Toy,3
+Bright,Pumpkin lantern,Toy,3
+Bright,Pumpkin lantern tower,Toy,3
+Bright,Super spectacular balloons,Toy,3
+Bright,Luminous heart,Toy,5
+Bright,Sweet light,Decoration,5
+Bright,Studio light (lamp),Decoration,5
+Bright,Decorated tree,Toy,3
+Bright,Festive wall decoration,Decoration,3
+Bright,Ornamental Stantler,Toy,3
+Bright,Festive awning,,3
+Humid,Small vase,Decoration,1
+Humid,Pitcher-plant pot,Decoration,1
+Humid,Extravagant flowers,Decoration,1
+Humid,Tall potted plant,Decoration,1
+Humid,Flat-leaf plant,Decoration,1
+Humid,Twisted potted plant,Decoration,1
+Humid,Fan,Toy,3
+Humid,Toilet,Decoration,3
+Humid,Sink,Toy,3
+Humid,Shower,Toy,3
+Humid,Bathtub,Decoration,5
+Humid,Bouncy blue bathtub,Decoration,5
+Humid,Humidifier,Decoration,5
+Humid,Funky diffuser,Toy,5
+Humid,Castform weather charm,Toy,4
+Humid,Wall-mounted flowers,Decoration,1
+Humid,Chansey plant,Decoration,2
+Humid,Hot-spring spout,,5
+Humid,Water basin,Decoration,5
+Humid,Horsea fountain,Toy,5
+Humid,Damp Rock,,5
+Humid,Sprinkler,Toy,5
+Humid,Tall grass,,1
+Humid,Yellow tall grass,,1
+Humid,Red tall grass,,1
+Humid,Pink tall grass,,1
+Humid,Duckweed,,1
+Humid,Flowering Duckweed,,1
+Humid,Dense vines,,1
+Humid,Leppa tree,,2
+Humid,Large palm tree,,2
+Humid,Pointy tree,,2
+Humid,Wildflowers,,1
+Humid,Seashore flowers,,1
+Humid,Mountain flowers,,1
+Humid,Skyland flowers,,1
+Humid,Beautiful flower,,1
+Humid,Cute flower,,1
+Humid,Elegant flower,,1
+Humid,Robust flower,,1
+Humid,Adorable hedge,,1
+Humid,Healthy hedge,,1
+Humid,Damp hedge,,1
+Humid,Stylish hedge,,1
+Humid,Square plant,,1
+Humid,Field grass,,1
+Humid,Seashore grass,,1
+Humid,Alpine grass,,1
+Humid,Sky-high grass,,1
+Humid,Chesto tree,,2
+Humid,Rawst tree,,2
+Humid,Aspear tree,,2
+Humid,Pecha tree,,2
+Humid,Lum tree,,2
+Humid,Wildflowers (orange),,1
+Humid,Wildflowers (purple),,1
+Humid,Wildflowers (red),,1
+Humid,Wildflowers (blue),,1
+Humid,Seashore flowers (blue),,1
+Humid,Seashore flowers (orange),,1
+Humid,Seashore flowers (white),,1
+Humid,Seashore flowers (yellow),,1
+Humid,Mountain flowers (pink),,1
+Humid,Mountain flowers (purple),,1
+Humid,Mountain flowers (red),,1
+Humid,Mountain flowers (white),,1
+Humid,Skyland flowers (blue),,1
+Humid,Skyland flowers (orange),,1
+Humid,Skyland flowers (pink),,1
+Humid,Skyland flowers (yellow),,1
+Humid,Beautiful flower (pink),,1
+Humid,Beautiful flower (purple),,1
+Humid,Beautiful flower (white),,1
+Humid,Beautiful flower (yellow),,1
+Humid,Cute flower (blue),,1
+Humid,Cute flower (pink),,1
+Humid,Cute flower (white),,1
+Humid,Cute flower (yellow),,1
+Humid,Elegant flower (orange),,1
+Humid,Elegant flower (pink),,1
+Humid,Elegant flower (red),,1
+Humid,Elegant flower (yellow),,1
+Humid,Robust flower (blue),,1
+Humid,Robust flower (orange),,1
+Humid,Robust flower (purple),,1
+Humid,Robust flower (white),,1
+Humid,Adorable hedge (blue),,1
+Humid,Adorable hedge (orange),,1
+Humid,Adorable hedge (purple),,1
+Humid,Adorable hedge (red),,1
+Humid,Healthy hedge (orange),,1
+Humid,Healthy hedge (pink),,1
+Humid,Healthy hedge (purple),,1
+Humid,Healthy hedge (red),,1
+Humid,Damp hedge (blue),,1
+Humid,Damp hedge (pink),,1
+Humid,Damp hedge (red),,1
+Humid,Damp hedge (white),,1
+Humid,Stylish hedge (blue),,1
+Humid,Stylish hedge (orange),,1
+Humid,Stylish hedge (purple),,1
+Humid,Stylish hedge (white),,1
+Humid,Seagrape stalk,,1
+Humid,Seabed tall grass,,1
+Humid,Seabed shoots,,1
+Humid,Lush seaweed,,1
+Humid,Seabed flowers,,1
+Humid,Seabed flowers (Red),,1
+Humid,Seabed flowers (Pink),,1
+Humid,Seabed flowers (Yellow),,1
+Humid,Seabed flowers (Purple),,1
+Humid,Gyarados fountain,Toy,5
+Humid,Bubble machine,Toy,5
+Humid,Syrupy Apple tree,,2
+Humid,Poliwag incense,Toy,2
+Humid,Dippy Cramorant,Toy,1
+Dark,Beach parasol,Relaxation,4
+Dark,Glossy awning,,4
+Dark,Sunglasses,,3
+Dark,Wobbuffet eye mask,,2
+Dark,Ditto eye mask,,2
+Dark,Festive awning,,2
+Warm,Stone fireplace,Relaxation,5
+Warm,Cooking stove,Decoration,5
+Warm,Air conditioner,Decoration,5
+Warm,Gym emblem statue,Decoration,5
+Warm,Campfire,Relaxation,5
+Warm,Torch,Relaxation,5
+Warm,Slender candle,Decoration,3
+Warm,Eerie candle,Decoration,3
+Warm,Wall torch,Decoration,5
+Warm,Firepit,Decoration,5
+Warm,Bonfire,Decoration,5
+Warm,Heat Rock,,5
+Warm,Molten rock,,3
+Warm,Volcanic rock,,3
+Dry,Castform weather charm,Toy,4
+Dry,Large ventilation fan,Decoration,5
+Dry,Smooth Rock,,5
+Cool,Gaming fridge,Decoration,5
+Cool,Soda float,Decoration,3
+Cool,Shaved ice,Decoration,3
+Cool,Refrigerator,Toy,5
+Cool,Air conditioner,Decoration,5
+Cool,Washing machine,Toy,5
+Cool,Ceiling fan,Decoration,5
+Cool,Icy Rock,,5
+Cool,Icicle,,3
+Cool,Ice,,3
+Cool,Shop fridge,Decoration,5
+Cool,Cooler,Decoration,5

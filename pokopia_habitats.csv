@@ -1,0 +1,276 @@
+Group,No,Habitat,Items,Description
+Main,1,Tall Grass,Tall Grass x4,Four tufts of tall grass bunched together in a plot. The perfect hiding place for small Pokémon
+Main,2,Tree-shaded tall grass,Tall Grass x4; Tree x1,"Shaded tall grass that stays cool, even in the midday sun. Pokémon might stop by to relax"
+Main,3,Boulder-shaded Tall Grass,Tall Grass x4; Large Boulder x1,tall grass near a large boulder. Perfect for hide-and-seek
+Main,4,Hydrated tall grass,Tall Grass x4; Water x2,Tall grass along the water's edge. A habitat thriving with energy thanks to an abundance of water
+Main,5,Seaside Tall Grass,Tall Grass x4; Ocean water x2,Tall grass that stands firm against the spray of saltwater. Good for escaping the seaside heat
+Main,6,Elevated tall grass,Tall Grass x4; High-up Location,Such a high elevation means this area is quite cool. The wind blows all the way through the tall grass
+Main,7,Illuminated tall grass,Tall Grass x4; Lighting x10,A gently lit plot of tall grass. Pokémon are drawn to the inviting light
+Main,8,Pretty flower bed,Wildflowers x4,"A beautiful bed of wildflowers. A faint, sweet aroma wafts about it."
+Main,9,Tree-shaded flower bed,Wildflowers x4; Berry tree x1,Beautifully blooming flowers beneath the shade ofa tree. Pokémon are attracted by the damp scent
+Main,10,Hydrated flower bed,Wildflowers x4,A field of blooming waterside flowers. Pokémon may be attracted by the aroma and clear water.
+Main,11,Field of Flowers,Wildflowers x8,A large field of flowers. Every petal emanates an ambrosial aroma
+Main,12,Elevated flower bed,Wildflowers x4; High-up location,A bed of flowers blooming at high elevation. The wind carries their sweet aroma all around
+Main,13,Grave with flowers,Wildflowers x4; Gravestone x1,A habitat that exudes a gentle elegance. Pokémon could rest in joyful peace here
+Main,14,Flower garden,Hedge x4; Wildflowers x4,"Plant some hedges near blooming flowers, and you'll have a decent garden in no time flat"
+Main,15,Fresh Veggie Field,Vegetables x8,"Vegetables growing in a nice, wild field. Seems likely to attact Pokémon who enjoy farming"
+Main,16,Riding warm updrafts,Campfire x3,The warm air from three campfires rises high into the sky!
+Main,17,Campsite,Campfire x1; Straw Table x1; Straw stool x1,A campsite that celebrates elements of nature. Pokémon warm themselves in front of the campfire
+Main,18,Training waterfall,Seat x1; Water x2; Waterfall x1,Pokémon who like to train may come here to sit under the waterfall and tone their bodies
+Main,19,Tantalizing dining set,Leppa Berry x1; Table x1; Wooden Stool x1,A table set with dishes-and a chair for sitting. Hungry Pokémon might swing by here..
+Main,20,Picnic Set,Seat (any) x2; Table x1; Picnic basket x1,A basked placed atop a table is all it takes to feel a little picnicky
+Main,21,Flowery table,Seat (any) x1; Table x1; Small vase x1,A flower vase placed on top of a table. Pokémon might sit on the chair to look at the flower.
+Main,22,Bench with greenery,Hedge x2; Seat x1,A bench near some hedges. Pokémon can rest here and bask in nature
+Main,23,Illuminated bench,Seat (wide) x1; Streetlight x1,A bench illuminated by gentle light. Pokémon entranced by the light might stop by
+Main,24,Exercise resting spot,Punching Bag x1; Seat x1,"After a fierce training session, Pokémon can rest their tired bodies on this bench"
+Main,25,Urgent Care,Seat x1; Table x1; First aid kit x1,"When injured, seek first aid immediately! Pokémon skilled at healing may come to this habitat."
+Main,26,Gym first aid,Table (any) x1; Punching bag x1; First aid kit x1,A first-aid kit is on hand in case any Pokémon injure themselves exercising
+Main,27,Road Sign,Arrow sign x1; Wooden path x3,A solitary sign by the middle of the road. Pokémon might head in the arrow's direction
+Main,28,Large luggage carrier,Cart x1; Wooden crate x2,"This long, wide cart can fit two large crates"
+Main,29,Lumberjack's workplace,Log chair x1; Cart x1; Tree Stump x1; Log table x1,Haul logs with the cart and split them on the tree stump. The chair is there for taking breaks
+Main,30,Bed with a plush,Bed x1; Doll (any) x1,A bed with a cute doll. Small Pokémon would probably feel safe sleeping here
+Main,31,Gently lit bed,Bed x1; Table x1; Slender Candle x1,A bed bathed in gentle light. Pokémon could probably sleep peacefully here
+Main,32,Grave offering,Gravestone x1; Slender candle x2; Plated food x1,Candles and plated food placed silently before a gravestone. Pretty creepy…
+Main,33,Creepy grave offering,Eerie candle x2; Gravestone x1; Plated food,Light the candles by the gravestone to add some swaying blue flames for double the eeriness
+Main,34,Chansey Resting area,Hedge x6; Chansey plant x1; Seat (wide) x1,"A peaceful, refreshing spot to take a break while Chansey watches over you"
+Main,35,Irresistible scent and glow,Pitcher-plant pot x1; Plated food x1; Mushroom lamp x1,Pokémon may be lured here by the glow of the mushroom and the scent of the plant-shaped pot
+Main,36,Floating in the shade,Inflatable boat x1; Beach Parasol x1; Water x2,"Have fun on the inflatable boat! If you get tired, you can take a break under the umbrella"
+Main,37,Smooth tall grass,Dry tall grass x4; Smooth Rock x1,A strange smooth rock has drained the vitality from this tall grass
+Main,38,Factory Storage,Streetlight x1; Control unit x1; Metal drum x1; Jumbled cords x1,"The large machine doesn't seem to work, even if you plug in the cords and hit the buttons"
+Main,39,Luxury chirp-chirp meal,Wooden birdhouse x1; Berry Basket x1,Bird Pokémon can lounge in the birdhouse after enjoying a meal of various berries
+Main,40,Berry-feast Campsite,Castform weather charm (sun) x2; Bonfire x1; Berry Basket x1; High-up Location x1,A cozy campfire underneat a clear sky. Prepare a big feast and have a good time!
+Main,41,Rain Dance site,Castform weather charm (rain) x2; Plated food x1,Reminders of rain and a plate for offering food. The perfect spot to call for rainy weather
+Main,42,Sunny Day site,Castform weather charm (sun) x2; Plated food x1,Reminders of sunshine and a plate for offering food. This is the perfect spot to call for fair weather
+Main,43,Professor's treasure trove,Professor's treasure trove x1; Large lost relic x4; Bed (any) x1,"It may look like a bunch of junk, but every single piece here is worthy of study to a professor"
+Main,44,Cozy log handicrafts,Log chair x1; Log bed x1; Log table x1,This space is packed with wooden furniture. It feels almost like you're in a mountain cabin
+Main,45,Very-berry space,Berry chair x1; Berry bed x1; Berry table x1; Berry table lamp x1,"A berry table, a berry bed…Everything's a berry! Just looking at them makes you hungry"
+Main,46,Garden Terrace,Wildflowers x4; Garden chair x1; Garden light x1; Garden table x1,Take a breather in a garden chair while looking at softly lit flowers
+Main,47,Tree-shaded snoozing Snorlax,Large tree x1; Naptime bed,Pokémon might come here mistakenly thinking that this is an actual sleeping Snorlax!
+Main,48,Good old-fashioned antiques,Antique closet x1; Antique bed x1; Antique dresser x1; Antique chair x1,Enjoy the retro vibe of this collection of wonderful antique furniture!
+Main,49,Nothin' but Poke Balls,Poke Ball Sofa x1; Poke Ball Bed x1; Poke Ball table x1; Poke Ball Light x1,All Poké  Balls…or so you thought! Living here is oddly comforting somehow
+Main,50,Yellow tall grass,Yellow tall grass x4,A small plot made up of four tufts of yellow tall grass. Spots like this are often found in harbor towns
+Main,51,Tree-shaded Yellow tall grass,Yellow tall grass x4; Large tree x1,Yellow tall grass in the shade of a tree. The habitat has a melancholy feel to it.
+Main,52,Elevated yellow tall grass,Yellow tall grass x4; High-up location x1,Yellow tall grass growing at high elevation. It sways back and forth in the sea breeze
+Main,53,Hydrated yellow tall grass,Yellow tall grass x4; Water x2,Yellow tall grass by the water. A nice resting spot for Pokémon after they're done swimmign
+Main,54,Marshy tall grass,Yellow tall grass x4; Muddy Water x2,Tall grass growing in a marsh. Pokémon use this to wipe mud off themselves
+Main,55,Overgrowth vending machine,Vending machine x1; Yellow tall grass x4,A lone vending machine amid yellow tall grass. Gotta stay hydrated-even out in nature
+Main,56,Breezy flower bed,Seashore flowers x4,A bed of refreshing seashore flowers. Pokémon are drawn in by its gentle scent
+Main,57,Tropical vibes,Large palm tree x1; seashore flowers x4,Seashore flowers rest beneath the leaves of a palm tree. Their tropical aroma drifts around the area
+Main,58,Windy Flower Bed,Windmill x1; seashore flowers x4,"A breeze whooshes over this cool flower bed. As the windmill turns, a floral aroma  spreads far and wide."
+Main,59,Shaded beach,Large palm tree x1; Beach chair x1,The leaves of a palm tree serve as a parasol to Pokémon resting in the beach chair.
+Main,60,Tropical seaside,Large palm tree x1; Hedge x4; Ocean Water x2,Kick back by a palm tree and feel the ocean breeze for the full tropical experience
+Main,61,Resting spot,Cardboard boxes x1; Straw bed x1,Empty cardboard boxes and a fluffy straw bed. Opinions are divided on which provides better sleep.
+Main,62,Perpetual mess,Cardboard boxes x1; Toy x2,"Scattered toys and cardboard. Just when you think you're done tidying up, the mess somehow returns."
+Main,63,Trash collection site,Garbage bin x1; Sign x1; Garbage bags x1,A place to dump everyone's garbage. You might even spot some trash-hunting Pokémon here!
+Main,64,Trash can central,Garbage bin x4,Trash cans put in place to prevent littering. You can sometimes find Pokémon inside them
+Main,65,Trash disposal site,Utility pole x1; Garbage bags x1,Some trash left by a power pole. Its surroundings smell a little stinky
+Main,66,Park bench,Seat (Wide) x1; Garbage Bin x1,"After eating a snack, put your trash in the trash can. …Think Pokémon can remember to do that?"
+Main,67,Tantalizing restaurant,Seat x1; Menu board x1; Table x1; Plated Food x1,"Dishes on a table. There's even a menu, so it's just like being in a restaurant."
+Main,68,Tableside delivery cart,Chic chair x2; Chic table x1; Small vase x1; Push cart x1; Plated food x1,"Wheel out the dishes nice and slow, because once they reach the table, it's chow time"
+Main,69,Chirp-chirp meal,Wooden birdhouse x1; Table x1; Plated food x1,Bird Pokémon are sure to come and enjoy feasting on the plated food.
+Main,70,Café space,Seat (any) x2; Potted Plant x1; Counter x2; Mug x1; Menu board x1,Enjoy teatime while admiring the potted tree. Pokémon can feel refreshed here
+Main,71,Beach Set,Beach chair x1; Beach Parasol x1; Side table x1,"Lounge under this parasol, and bask in the tropical vibes. Pokémon might enjoy relaxing here."
+Main,72,Light-up stage,Spotlight x2; Small Stage x1,A stage bathed in dazzling light. It seems likely to attract attention-seeking Pokémon
+Main,73,Surprise in store,Balloons x2; Boo-in-the-box x1,A pop-art box surrounded by balloons. What's in the box? Open it and find out!
+Main,74,Night festival venue,Balloons x2; Raichu Sign x1,"The colorful neon lights of this festival entrance glow brilliantly, especially at night"
+Main,75,Changing area,Plain closet x1; Large mirror x1,Give your look a once-over in the mirror after you change clothes. A place to become your ideal self!
+Main,76,Private makeup stand,Wooden partition x2; Plain closet x1; Dresser (any) x1,The partition helps keep prying eyes away before you're ready for the public
+Main,77,Knitting station,Seat x1; Table x1; Knitting supplies x1,Pokémon will be fascinated by the fluffy yarn and the adorable crafts that can be made from it
+Main,78,Hot-spring shower,Shower x1; Seat x1; Hot-spring water x2,You can't jump in the hot spring without rinsing off at a shower first! Pokémon might enjoy soaking here
+Main,79,Resort meal prep,Large palm tree x1; Seat x1; Plated food x1; Campfire x1,Sitting by a campfire underneat a palm tree…Let's kick back and cook some food
+Main,80,All packed up,Cart x1; Cardboard boxes x2,Let's pack some cardboard boxes full of stuff and stack them on top of a cart!
+Main,81,Full recovery,Bed x1; Plain chest x1; First aid kit x1,Nothing like a good nap when you're feeling sick. A caring Pokémon might even come to check in!
+Main,82,Alarm clock sleep zone,Bed x1; Table x1; Alarm clock x1,Setting the bedside alarm clock makes waking up in the morning a breeze
+Main,83,Vending machine break area,Vending machine x1; Seat (Wide) x1,A long bench beside a vending machine. Pokémon might swing by to take a breather.
+Main,84,Vending machine set,Waste bin (any) x1; Vending Machine x1,A trash can beside a vending machine. Doesn't look like there are any empty cans inside
+Main,85,Mini Game Corner,Arcade Machine x1; Seat x1; Punching game x1,"When you're done playing arcade games, you can hit up the punching game to get your body moving!"
+Main,86,Waterwheel Spot,Waterwheel x1; Water x2; Waterfall x1,This amazing facility generaes electriciy through the power of a waterfall
+Main,87,Furnace Spot,Metal drum x1; Furnace x1,"When you fuel this amazing contraption, it generates electricity with the power of fire"
+Main,88,Dock,Walkway x4; Streetlight x1; Ocean Water x2,A cozy little dock on the beach. Swimming Pokémon might stop by now and then.
+Main,89,Spooky study,Bookcase x1; Chic sofa x1; Plain table x1; Slender candle x1,Light thre candle to read by firelight! This place feels spooky when night falls
+Main,90,Playing pirate,Barrel x2; Ship's wheel x1; Cannon x2,"Stand in front of the wheel or ight by the cannons, and you'll feel like you're sailing the open seas!"
+Main,91,Working the register,Table x1; Cash register x1,"Put a register on a table, power it on, and boom! You'll be ready for business in no time"
+Main,92,Tiny Atelier,Canvas x1; Seat x1,Take a seat in front of the canvas and let your imagination run wild. Inspiration is waiting to strike!
+Main,93,Gourmet's altar,Offering dish x1,Putting an offering of food on this platter would surely delight Pokémon who live to eat
+Main,94,Pikachu space,Pikachu sofa x1; Pikachu doll x1,The sofa and doll are both Pikachu! Some Pokémon might mistake them for the real Pikachu and stop by
+Main,95,Cuteness overload,Cute sofa x1; Cute table x1; Cute lamp x1; Cute bed x1; Cute dresser x1,Being surrounded by all this cute furniture will make you feel perfectly pampered
+Main,96,Welcoming resort,Resort sofa x1; Resort table x1; Resort hammock x1; Resort light x1,"Relax on the sofa or lie down on the hammock, and you'll feel like you're in the lap of luxury."
+Main,97,Plain life,Plain bed x1; Plain sofa x1; Plain table x1; Plain lamp x1,A simple yet calming space. Pokémon are sure to be comfortable here.
+Main,98,Red tall grass,Red tall grass x4,A small plot made up of four tufts of red tall grass. Spots like this are often found in valleys
+Main,99,Tree-shaded red tall grass,Red tall grass x4; Large tree x1,"Pokmon are drawn to this place, invited by the damp aroma of the red tall grass."
+Main,100,Pointy tree-shaded rocky tall grass,Pointy tree x1; Red tall grass x4; Large Boulder x1,"Lean against the rock in the tall grass, and take a break while admiring the large pointy tree."
+Main,101,Hydrated red tall grass,Red tall grass x4; Water x2,"While red tall grass often grows in valleys, it also thrives just fine on the waterside"
+Main,102,Elevated red tall grass,Red tall grass x4; High-up location x1,Red tall grass flourishes even in high-altitude areas like mountaintops
+Main,103,Grassy training field,Sandbags x2; Red tall grass x4,The bags of dirt can be used as dumbbells. Perfect for Pokémon who love to train
+Main,104,Graceful flower bed,Mountain flowers x4,Numerous mountain flowers bloom to form an elegant and beautiful flower bed.
+Main,105,Tree-shaded graceful flower bed,Pointy tree x1; Mountain flowers x4,The elegant aroma of these mountain flowers wafts all throughout the area
+Main,106,Hydrated graceful flower bed,Mountain flowers x4; Water x2,"These elegant mountain flowers bloom beautifully, even right beside thew ater."
+Main,107,Flower garden stump stage,Mountain flowers x4; Tree stump x1; Mushroom lamp x2,A stage set up in a field of flowers. Hop on the stump to bathe in the spotlight and feel just like a star
+Main,108,Toil in the soil,Vegetable field x4; Wheelbarrow x1,A thriving vegetable field. Replacing the soil every so often provides fresh nutrients
+Main,109,Uplifting duckweed,Duckweed x4; Water x2,You can walk on top of the duckweed or jump into the water and float next to them
+Main,110,Mossy rest spot,Moss x4,"All that nice, damp moss makes this a great location for Pokémon who love humid places"
+Main,111,Mossy boulder,Moss x4; Mossy Boulder x1,"A quiet, peaceful atmosphere. It looks like Pokémon could really unwind here"
+Main,112,Mossy hot spring,Moss x4; Hot-spring water x2,A hot spring surrounded by green moss. Soak up the calming atmosphere as you soak in warm water.
+Main,113,Open-air bath,Hot-spring spout x1; Hot-spring water x1,Pokémon can also soak in a nice hot spring while enjoying beautiful scenery
+Main,114,Harmonious hot spring,Hot-spring spout x1; Water Basin x1; Hot-spring water x2,Some Pokémon enjoy moving between the hot spring and the cold bath to feel light and refreshed
+Main,115,Piping-hot lava,Molten rock x1; Lava x2,Nothin' but piping-hot lava here! Fire-type Pokémon simply can't resist visiting
+Main,116,Digging and burning,Wheelbarrow x1; Smelting furnace x1; Excavation tools x1,A big furnace with equipment next to it. Someone might come to light the flame
+Main,117,Clink-clang iron construction,Iron beam or column x3; Wheelbarrow x1; Sandbags x1; Excavation tools x1,It looks like construction is underway. Some strong Pokémon might show up to help
+Main,118,Creepy white rocks,Stalagmites x1; Moss x4; Wooden crate x1; Lantern x1,The thick moss near the stalagmites and the long glowing lantern create a slightly creepy vibe.
+Main,119,Container snacking,Barrel x1; Wooden crate x1; Lantern x1; Plated food x1,Looks like someone snuck a snack by some storage containers. Pokémon might like a spot like this
+Main,120,Dinner table surprise,Seat (wide) x2; Table (large) x1; Party Platter x4,There's no better thrill than lifting the lid off a dish to reveal today's meal
+Main,121,Best bread bakery,Bread oven x1; Counter x2; Plated food x1,Prepare some side dishes while you wait for bread to finish baking.
+Main,122,Mini kitchen,Kitchen table x1; Cooking stove x1; Frying pan x1; Modern sink x1,"Wash your dishes and ingredients, then cook away on the stove. What's on the menu for today?"
+Main,123,House party,Food counter x1; Paper party cups x1; Plated food x1,"Help yourself to food and drinks, and have a total blast with all your friends"
+Main,124,Lazy-photo album scrolling,Tablet x1; Paper party cups x1,Kick back with a drink in your hand and use the tablet to reminisce over some photos
+Main,125,Chirping recital,Perch x1; Standing mic x1,Bird Pokémon may swoop in and use the microphone to show off their singing skills
+Main,126,Recital stage,Speaker x2; Small stage x1; Standing mic x1,This stage was made for just one thing-now get up there and SING!
+Main,127,Box to the rhythm,Punching bag x1; Table x1; CD player x1,Pokémon can feel the rhythm here and get pumped for a training session
+Main,128,Music and magazines,CD Player x1; CD rack x1; Magazine rack x1,Reading feels even more relaxing when you throw on some background music
+Main,129,Mini museum,Post x3; Pedestal x1; Lost relic (large) x1,Anything can look like a masterpiece if you pop it on an exhibition stand!
+Main,130,Refreshing locker room,Office locker x2; Potted plant x1; Seat (wide) x1; Punching game x1,Even a simple locker room can have a refreshing atmosphere with the addition of a houseplant or two.
+Main,131,Bronze landmark,Hedge x4; Moonlight dance statue kit x1; Sign x1,A photoworthy bronze statue of three Pokémon. Their combined cuteness is sure to attract a crowd!
+Main,132,Railroad crossing,Railway track x1; Crossing gate x1,Absolutely no crossing while the bar is lowered! But…will Pokémon actually sotp and wait?
+Main,133,Chef's kitchen,Cooking stove x1; Modern sink x1; Plain table x1; Stylish Cooking Pot x1; Cutting board x1; Plated food x1,"With a stove, a sink, and some key cooking equipment, this place is a chef's dream"
+Main,134,Absolute luxury,Luxury lamp x1; Luxury bed x1; Luxury sofa x1; Luxury table x1,"Every single piece of this furniture set is top-notch, creating the ultimate air of luxury"
+Main,135,Heavy iron,Iron bed x1; Iron table x1; Iron chair x1; Lantern x1,A monochromatic space with weighty furniture. Light the lantern to add another layer of calm
+Main,136,Modern living,Industrial bed x1; Industrial desk x1; Industrial chair x1,Stylishly simple. The modern design gives off a sense of classiness
+Main,137,Pink tall grass,Pink tall grass x4,A small plot made up of four tufts of pink tall grass. Spots like this are often found in the skylands
+Main,138,Tree-shaded pink tall grass,Pink tall grass x4; Large tree x1,"Growing in the shade of a tree, this pink grass is just the tiniest bit damp"
+Main,139,Hydrated pink tall grass,Pink tall grass x4; Water x2,The pink of the tall grass contrasts beautifully with the blue hues of the water.
+Main,140,Elevated pink tall grass,Pink tall grass x4; High-up location,Tall pink grass from way above the clouds. Even strong winds can't stop it from growing
+Main,141,Concrete pipe secret base,Concrete Pipe x3; Tall Grass (any) x4,A concrete pipe that hasn't been used in al ong time. The hollow interior is perfect for a secret base.
+Main,142,Fluffy flower bed,Skyland flowers x4,A cute field full of lots of puffy skyland flowers
+Main,143,Tree-shaded fluffy flower bed,Large tree x1; Skyland flowers x4,Poofy skyland flowers bloom cutely-even in the cool shade of a tree
+Main,144,Hydrated fluffy flower bed,Skyland flowers x4; Water x2,Water can't diminish the gentle aroma wafting from these skyland flowers.
+Main,145,Waterside dinghy,Canoe x1; Duckweed x2; Water x2; High-up location x1,"Board the canoe, or just enjoy some tranquil time relaxing by the waterside"
+Main,146,Illuminated waterfall,Stepping stones x3; Torch x2; Water x3; Waterfall x1,Use the torches to light a path to the waterfall. Pokémon might stop by to check it out
+Main,147,Birdsong garden,Stylish hedge x1; Wooden Birdhouse x1,A comfy birdhouse with a neatly trimmed hedge. You can almost hear chirping
+Main,148,Simple bathroom,Shower x1; Bathtub x1,An ordinary bathroom. Pokémon might stop by to wash themselves.
+Main,149,Cycling rest stop,Bike x1; Vending Machine x1,Stop your bicycle here for a quick break. Pokémon sometimes hide behind the vending machine.
+Main,150,Fireplace nap spot,Stone fireplace x1; Seat (wide) x1,"If you're feeling chilly, you can sit by this fireplace and it will gently warm you."
+Main,151,Surging psychic power,Simple cushion x1; Crystal Ball x1,Sit in front of the crystal ball and focus to gain mastery over your psychic powers…maybe.
+Main,152,Fortune-teller's table,Seat (any) x2; Table (any) x1; Crystal Ball x1,Maybe using psychic power to peer into the crystal ball will give you a glimpse of the future…
+Main,153,Trash site TV,Garbage bags x2; Television x1,A lone TV left out with the garbage. It looks like it can still be turned on.
+Main,154,Oversized dumping ground,Iron beam or column x3; Tires x1; Waste bin (any) x1; Microwave oven x1,A dumping ground where you can even throw away large items. Unwanted appliances can go here!
+Main,155,Interrogation desk,Arcanine doll x1; Folding chair x2; Industrial desk x1; Desk light x1,"You and Arcanine, interrogating perps side by side… The tension in the air is palpable"
+Main,156,Sewer hole inspection,Iron Pipes x1; Sewer-hole cover x1; Excavation tools x1; Traffic cone x1,Looks like repairs are being carried out here. Only workers are allowed in-no exceptions!
+Main,157,Spotless Washing station,Towel Rack x1; Wall mirror x1; Sink x1,Washing your face and drying it off with a towel feels refreshing. Check out how you look in the mirror!
+Main,158,Home theater,Speaker x2; Stand x1; Television x1,Some big speakers and a TV make this space feel just likea  movie theater
+Main,159,Study Area,Bookcase x1; Seat (any) x1; Table (any) x1; Pencil holder x1,Just sitting at this desk with a pencil in hand is enough to make you feel a little smarter
+Main,160,Rhythmic Living room,Speaker x2; Television x1; Music mat x4,A large TV with a rhythm game hooked up to it. Step on the mats in time with the beat!
+Main,161,Squeaky clean,Bathtub x1; Cleaning supplies x1,Put lots of cleaner on the Mareep spone and make that bathroom shine
+Main,162,Moisturizing makeup stand,Dresser (any) x1; Seat (any) x1; Humidifier x1,Making sure your skin is moisturized will ensure your makeup comes out even more perfectly than usual!
+Main,163,Mini library,Bookcase x2; Step stool x1; Table (any) x1; Lighting (any) x1,"Light the lamp to peruse the books at your leisure, even in the dark ofnight"
+Main,164,Game Corner battle zone,Arcade Machine x2; Seat (any) x2,Players site side by side here to game against each other!P okémon might come here to play.
+Main,165,Playland,Slide x1; Toy (Any) x1,To play on the big slide or with the toys… Now that's a hard choice
+Main,166,Work desk,Office desk x1; Laptop x1; Mug x1; Office chair x1,"Sit on the office chair and type away at the computer. If you feel tired, grab a beverage and take a break!"
+Main,167,Office storeroom,Office shelf x1; Step stool x1; Cardboard boxes x1,Packed with old documents and unused equipment. Lost Pokémon sometimes wander inside.
+Main,168,Experiment Space,Science Experiment x1; Microscope x1; Papers x1,A space for conducting experiments. Someone may have left their research notes behind.
+Main,169,Professor's apprentice program,Whiteboard x1; Table (any) x1; Jumbled cords x1; Laptop x1,"Keep up with your research, and someday you might become as wide and learned as Professor Tangrowth!"
+Main,170,Researcher's desk,Table (any) x2; Computer x1; Science Experiment,Today's research topic is Pokémon's role in science! Some data has been entered into the computer
+Main,171,Public reading material,Magazine rack x1; Newspaper x1,Anyone can freely pick up and enjoy the newspapers and magazines found here
+Main,172,Heart-pounding surprise box,Spotlight x2; Big drum x1; Boo-in-the-box x1,"The rhythm of the big drum, the spotlights on the boo-in-the-box… The suspense is palpable!"
+Main,173,Prank button,Floor switch x1; Boo-in-the-box x1,"A conspicuous button next to a boo-in-the-box. To press, or not to press, that is the questino."
+Main,174,Picturesque photo cutout board,Photo cutout board x1; Spotlight x2; High-up location x1,Say cheese! Stick your face in the cutoutboard and snap a photo to commemorate your hoke.
+Main,175,Tire Park,Slide x1; Tires x1; Tire Toy x2,"For some reason, the tires are more enticing than the big slide… Yeah! Let's play with all the different tires!"
+Main,176,Nature's market,Large tree x1; Large boulder x1; Table (any) x2; Cash register x1,"Just power up the cash register, and you'll be able to trade with your friends-even out in nature!"
+Main,177,Construction-site generator,Furnace kit x1; Iron scaffold x2; Iron pipes x1,Construction needs a lot of electricity! You can use any leftover lumber as fuel
+Main,178,Dojo training,Hanging scroll x2; Strength rock x2,"Once you emply the spirit of the warrior, you will be able to move even the heaviest of boulders"
+Main,179,Evil organization HQ,Potted plant (any) x2; Team Rocket wall hanging x1; Luxury sofa x1,A comfy couch in front of an organization's emblem. Sitting here makes you feel like a boss.
+Main,180,Nine flames,Firepit x9,The gentle sway of these nine blazing flames gives their surroundings a subtly mystical ambeience
+Main,181,Plush central,Arcanine doll x1; Pikachu doll x1; Dragonite doll x1; Eevee Doll x1,Some Pokémon might mistake all these dolls for the real things
+Main,182,Gamer's paradise,Gaming bed x1; Table x1; Gaming PC x1; Gaming Chair x1; Gaming Fridge x1,A space perfectly tailored for gaming. Take a seat and immerse yourself in the world of games!
+Main,183,Top pop,Pop art bed x1; Pop art sofa x1; Pop art table,The colorful pop-art furniture gives off a cheerful atmosphere that'll lift your spirits in no time!
+Main,184,Fishing pond,Fishing Rod x1; Seat x1; Water x1,Cast a line and wait patiently. Perhaps a Water-type Pokémon will appear!
+Main,185,Ocean fishing spot,Fishing Rod x1; Seat x1; Ocean Water x1,Ocean fishing can be fun! You may meet different species of Pokémon than you would in fresh water.
+Main,186,Marsh fishing spot,Fishing Rod x1; Seat x1; Muddy water x1,Pokémon live in marshlands too! Try casting your lin into some swampy water sometime
+Main,187,Hot-spring Fishing Spot,Fishing Rod x1; Seat x1; Hot-Spring Water,Pokémon enjoying a nice dip in the hot spring might be lure in with some bait.
+Main,188,Magma fishing spot,Fishing rod x1; Seat x1; Lava x1,"Catch Pokémon by fishing in magma. Wait, how do you do that without the line melting?!"
+Main,189,Amped rock stage,Speaker x2; Small stage x1; Cool electric guitar x1; Standing mic x1,The wail of the guitar marks the start of this amped-up performance
+Main,190,Low-key rock stage,Speaker x2; Small stage x1; Cool bass guitar x1; Standing mic x1,The hum of the bass guitar marks the start of al ow-key musical performance
+Main,191,Malicious knight's shrine,Pedestal x1; Malicious Armor x1; Stepping Stones x2; Firepit x2,A slightly eerie space where a mysterious ritual appears to be underway...
+Main,192,Auspicious knight's shrine,Pedestal x1; Auspicious Armor x1; Stepping Stones x2; Firepit x2,A slightly mystical space where a mysterious ritual appears to be underway...
+Main,193,Wing Fossil Display,Pedestal x1; Wing fossil (head) x1; Wing fossil (body) x1; Wing fossil (left wing) x1; Wing fossil (right wing) x1; Wing fossil (tail) x1,A display of ancient Pokémon fossils. This fine skeletal specimen was once ruler of the skies
+Main,194,Skull Fossil display,Pedestal x1; Skull Fossil x1,A display of an ancient Pokémon fossil. This fossilized skull is as hard as iron
+Main,195,Headbutt Fossil display,Pedestal x1; Headbutt fossil (head) x1; Headbutt fossil (body) x1; Headbutt fossil (tail) x1,A display of ancient Pokémon fossils. This speciment's skull was harder than steel
+Main,196,Armor Fossil display,Pedestal x1; Armor Fossil x1,A display of an ancient Pokémon fossil. It features a hard neck frill that looks like a shield.
+Main,197,Shield Fossil display,Pedestal x2; Shield fossil (head) x1; Shield fossil (body) x1; Shield fossil (tail) x1,A display of ancient Pokémon fossils. This speciment's large neck frill was as sturdy as a fortress wall.
+Main,198,Jaw Fossil display,Pedestal x1; Jaw Fossil x1,"A display of an ancient Pokémon fossil. It features a piece of a jawbone that could crush anything,"
+Main,199,Despot fossil display,Pedestal x2; Despot fossil (head) x1; Despot fossil (body) x1; Despot fossil (legs) x1; Despot fossil(tail) x1,A display of ancient Pokémon fossils. This fine skeletal specimen was once the ruler of the land.
+Main,200,Sail Fossil display,Pedestal x1; Sail Fossil x1,A display of an ancient Pokémon fossil. This piece of neck sail was once frozen in ice.
+Main,201,Tundra fossil display,Pedestal x1; Tundra fossil (head) x1; Tundra fossil (body) x1; Tundra fossil (tail) x1,A display of ancient Pokémon fossils. The specimen's beautiful neck sail resembles an aurora.
+Main,202,Boundless blue beverage,Seat x1; Table x1; Soda Float x1,A clear-blue ice-cream float. It's like looking deep into the ocean
+Main,203,Electrifying potatoes,Seat x1; Table x1; Fried Potatoes x1,A basket of crispy potato stars. They're shockingly delicious!
+Main,204,Burning-hot spice,Seat x1; Table x1; Pizza x1,Putting hot sauce on this round pizza will make it so spicy that you'll feel like you're breathing fire.
+Main,205,Elegant daytime treats,Seat x1; Table x1; Afternoon tea set x1,"Teatime is always midday. Take a seat, have a snack, and bask in the elegance of it all."
+Main,206,Dark-chocolate cookies,Seat x1; Table x1; Chocolate cookies x1,"Cookies made from dark chocolate. They have a subtle, comforting taste without being overly sweet"
+Main,207,Leafy greens sandwich,Seat x1; Table x1; Sandwiches x1,A sandwich packed with greens and veggies would really hit the spot right now
+Main,208,Chilly shaved ice,Seat x1; Table x1; Shaved ice x1,Shaved ice served with frozen toppings. Eating this could make you feel teeth-chatteringly chilly
+Main,209,Lovely ribbon cake,Seat x1; Table x1; Ribbon Cake,The large ribbon and heart decorations make this cake look quite lovely. It tastes incredibly sweet.
+Bubbly Basin,1,Basin tall grass,Seabed tall grass,Tall grass that can be seen all over the sea floor. Marine Pokémon may come here to hide.
+Bubbly Basin,2,Basin tall grass and coral,Seabed tall grass x4; Small coral x1; Tall coral x1,Bushy tall grass and a variety of corals make this a perfect resting spot for Pokémon
+Bubbly Basin,3,Swaying flower bed,Seabed flowers x4,A cluster of small flowers and luxuriant leaves that sways gently to and fro
+Bubbly Basin,4,Swaying flower bed and coral,Colorful corals x1; Seabed flowers x4,This gorgeous tableau of colorful corals and basin flowers can lift your mood
+Bubbly Basin,5,Swaying flower bed and seaweed,Chimney rocks x1; Seabed flowers x4; Lush seaweed x2,Flowers and seaweed sway gently beside rugged chimney rocks
+Bubbly Basin,6,Seaweed and netting,Netting x4; Lush seaweed x2,A bunch of seaweed near some netting. Somehow none of it gets tangled in the mesh.
+Bubbly Basin,7,Coral congregation,Colorful corals x1; Small coral x1; Tall coral x1,Colorful corals of various sizes. Pokémon who are coral connoisseurs find them irresistible
+Bubbly Basin,8,Sandy basin tall grass,Sandpile x1; Seabed tall grass x4,Both the basin tall grass and the pile of sand are hiding spots for Pokémon
+Bubbly Basin,9,Sandy digging spot,Sandpile x1; Sandtoys x1,"Get your rake and shovel, then start digging until you find what you're after!"
+Bubbly Basin,10,Sandy speech,Sandpile x1; Table (any) x1; Tabletop mic x1,Pokémon curious about the platform may pop out of the sandpile
+Bubbly Basin,11,Biteable punching bag,Sandpile x1; Punching bag x1; Table (any) x1; Gold Teeth x1,A punching bag hanging near a set of dentures. Pokémon with big jaws mayy be tempted to take a bite.
+Bubbly Basin,12,Marine mossy rest spot,Sea moss x1,The fluffy pink moss makes this spot very popular with aquatic Pokémon.
+Bubbly Basin,13,Molten mossy rest spot,Molten rock x1; Sea moss x4,Even the heat of the molten rock could not stop the thick growth of moss
+Bubbly Basin,14,Creepy chimney rocks,Chimney rocks x1; Sea moss x4; Barrel x1; Lantern x1,Creepy chimney rocks surrounded by sea moss. Pick up the lantern and take a closer look
+Bubbly Basin,15,Chimney rocks dig site,Chimney rocks x1; Wheelbarrow x1; Excavation tools x1; Traffic cone x1,Dig around the chimney rocks to see if you can find any treasure!
+Bubbly Basin,16,Discarded treasure,Big treasure chest x1; Waste bin x1; Garbage bags x1,A treasure chest that's been tossed out with the trash. Open it up and see what's inside!
+Bubbly Basin,17,Playing sailor,Big treasure chest x1; Ship's wheel x1; Wooden crate x1; Bottled ship x1,"Turn the ship's wheel next to the treasure chest, just like a sea captain! Steady as she goes!"
+Bubbly Basin,18,Treasure chest and sparkling jewels,Big treasure chest x1; Sparkling jewelry x1; Lantern x1,Take the jewels out of the chest and illuminate them with the lantern.
+Bubbly Basin,19,Ocean rest spot,Small coral x1; Seashell seat x1; Lampion x1,Sit on the cushion beside the coral and relax while gazing at the light.
+Bubbly Basin,20,Marine shop,Cash register x1; Table (any) x2; Water x1,"Just power up the cash register, and you'll be ready for business in no time-even underwater!"
+Bubbly Basin,21,Ocean treasures,Marine chest x1; Bottled ship x1; Sparkling jewelry x1,Sparkling jewelry and a bottled ship. These should be stored very carefully
+Bubbly Basin,22,Smoothie-making spot,Blender x1; Plated food x1; Table (any) x1,"Grab some berries and a blender, and you'll be all set to make smoothies"
+Bubbly Basin,23,Fluffy relaxation,Cushion bed x1; Lighting x1; Doll (any) x1,The huge cushion bed and fluffy doll create a soothing environment
+Bubbly Basin,24,Canoe dock,Canoe x1; Floating logs x2; Water x2,A cozy little canoe dock. Pokémon may come by to ride the canoe
+Bubbly Basin,25,Muddy playtime,Windup Inkay x1; Towel rack x1; Floating logs x1; Muddy water x2,Have fun in the muddy water by playing with the toys or riding the floating logs.
+Bubbly Basin,26,Muddy spa,Seat (widde) x1; Gyarados fountain x1; Bathtime set x1; Muddy water x2,"A luxurious spa with a large, prominent fountain. Taking a mud bath may turn your skin silky smooth"
+Bubbly Basin,27,Topsy-turvy,Lampion x3,"A row of lampions hanging upside down, but that's fine as long as they shine brightly"
+Bubbly Basin,28,Bubbly bathtub,Bathtub x1; Bubble machine x1,Fill the tub and enjoy a fun bubbly bath time
+Bubbly Basin,29,Bubbly stage,Small stage x1; Bubble machine x2,Dance on a stage bursting with bubbles!
+Bubbly Basin,30,Glowing stage for three,Standing mic x3; Wireless power-transmitter post x3,A shiny stage perfect for a trio. Gather everyone and get singing!
+Bubbly Basin,31,Elegant concert,Harp x1; Marine chair x1; Shell lamp x2,A harp that gleams in the lamplight. Try strumming a melody inspired by the ocean.
+Bubbly Basin,32,Marine teatime,Chic table x1; Chic chair x2; Push cart x1; Tea set x1; Bottled ship x1,Relax and enjoy teatime in a chic space while admiring a bottled ship.
+Bubbly Basin,33,Nostalgia zone,Antique chest x1; Music box x1; Photo frame x1; Sea moss x2; Wooden crate x1; Lantern x1,Listen to the melody of the music box and take a stroll down memory lane.
+Bubbly Basin,34,Marine makeup stand,Marine closet x1; Marine dresser x1; Marine chair x1,An elegant space adorned with shell and pearl furniture. You could probably get extra stylish here.
+Bubbly Basin,35,Gorgeous Sleeping Area,Ornate partition x1; Ornate bed x1; Ornate stand x1,Sleeping surrounded by gorgeously decorated furniture may help you drift into fancy dreams.
+Bubbly Basin,36,Mermaid's Gym,Marine Sofa x1; Pedestal x6; Decorative Great Ball x1; Decorative Heal Ball x1; Decorative Dive Ball x1; Decorative Net Ball x1; Decorative Lure Ball x1; Decorative Quick Ball x1,This space with a shining pearl sofa feels ready for someone to arrive
+Dazzling Decorations,1,Stylish flower bed,Lovely flowers x4,A colorful field full of lots of lovely flowers
+Dazzling Decorations,2,Tree-shaded stylish flower bed,Tree x1; Lovely flowers x4,The lovely flowers bloom stylishly beneath the shade of a tree
+Dazzling Decorations,3,Hydrated stylish flowers,Lovely flowers x4; Water x1,A field of lovely flowers by the water's edge. There's no doubt it would look great in a picture
+Dazzling Decorations,4,Flowery concert,Lovely flowers x4; Standing mic x1; Grand piano x1; Seat (wide) x1,Let your beautiful singing voice echo from a stage surrounded by lovely flowers
+Dazzling Decorations,5,Ready for night-night,Futon x1; Shirt stack x1; Alarm clock x1,Your alarm clock is set and your clothes for tomorrow are ready - now you can get a good night's sleep!
+Dazzling Decorations,6,Breezy relaxation zone,Futon x1; Retro television x1; Fan x1,Lounge around and enjoy the fan's breeze. Pokémon may be fascinated by the TV.
+Dazzling Decorations,7,Accessory shop,School handbag x1; Table (any) x4,A shop where a Pokémon who likes fahion will show off accessories!
+Dazzling Decorations,8,All-grown-up makeup stand,School handbag x1; Dresser (any) x1; Seat (any) x1,"Before you head out, look in the mirror and choose your look for the day!"
+Dazzling Decorations,9,Fitting room and clothes,Fitting room x1; Clothing rack x1,"Once you've chosen all the clothes you like, try them on in the fitting room!"
+Dazzling Decorations,10,Heart photo spot,Luminous heart x1; Seat (wide) x1; Seashore flowers x2,Sit on the bench and take a lovely picture with the heart in the background!
+Dazzling Decorations,11,Squeezy-horn train tracks,Toy train set x1; Squeezy horn x1; Toy blocks x1,All aboard at the sound of the horn! Full steam ahead toward the toy-brick tower!
+Dazzling Decorations,12,Fluffy playtime,Cushion bed x1; Soft dice x1; Doll (any) x1; Poke Toy x1,Pokémon may sleep on the fluffy bed after they've tired themselves out playing with the toys.
+Dazzling Decorations,13,Balloon art display,Balloons x2; Table (any) x1; Balloon art x1,Surround yourself with balloons and try your hand at making different kinds of balloon art!
+Dazzling Decorations,14,Accessory exhibition,Pedestal x3; Accessory display x3,Show off your accessories on the displays! Just looking at them makes you want to dress up
+Dazzling Decorations,15,Mysterious magic show,Magic box x1; Smoke machine x2,"Once the smoke starts billowing out, the stage is set for magic tricks. Let the mysterious show begin!"
+Dazzling Decorations,16,Wabi-sabi zone,Pedestal x1; Torterra bonsai x1; Simple cushion x1; Hanging scroll x1,
+Dazzling Decorations,17,Sweets overload,Sweet bed x1; Sweet table x1; Sweet seat x1,Being surrounded by all this sweet furniture will make you want to take your sweet time!
+Event,1,Yellow carpet,Dandy flowers x4,"A field of warm, blooming yellow flowers. Just looking at it seems to fill you with energy"
+Event,2,Field-trip friends,Flower backpack x1; Hoppip water bottle x1; Lunch box x1,"Pack a lunch box and canteen inside your backpack, and you're all set for a field trip"
+Event,3,Dandelion lunchtime,Dandy flowers x1; Flower cushion x1; Lunch box x1; Flowery table setting x1,Lunch box? Check. Tableware? Check. Time for a picnic lunch break!
+Event,4,Treasure-hunting set,Adventure kit x1; Map and compass x1; Treasure x1,A map and compass are essential treasure-hunting tools. Time to set off in search of jewels
+Event,5,Surrounded by stars,Star closet x1; Starry-sky bed x1; Cloud table x1; Jirachi lamp x1,"Surrounded by shining stars and fluffy clouds, you'll feel like you're living in a dream"
+Event,6,Exciting beach,Sand bed x1; Big swim ring x1,Relax in the cute sand bed or play with the huge swim ring
+Event,7,Marine leisure activities,Swim ring x1; Cooler x1; Beach volleyball set x1,Enjoy the beach to the fullest by playing volleyball or relaxing on the swim ring.
+Event,8,Give me something good to eat,Table (any) x1; Candy bucket x1; Ghost smoke projector x1,Trickster ghosts have been eyeing these delicious sweets
+Event,9,Creepy pumpkins,Trevenant streetlight x1; Pumpkin lantern x1; Pumpkin lantern tower x1,Pokémon may be drawn here by the mysterious light
+Event,10,Abundant apples,Syrupy apple tree x1; Harvest basket x1,Many Syrupy Apples have been harvested here. The air is thick with their sweet scent.
+Event,11,Sweet apple pie,Apple pie x1; Table (any) x1; Seat (any) x1,A perfectly baked apple pie. Sweet juice oozes out with every bite.
+Event,12,Apple kitchen,Appley blender x1; Dipplin mixing bowl x1; Kitchen scale x1; Kitchen table x3,A kitchen full of apple-themed equipment. It makes you want to cook up some delicious sweets.
+Event,13,Present delivery,Sleigh x1; Ornamental Stantler x2,Two Stantler are pulling a big sleigh. It looks like they're transporting presents.
